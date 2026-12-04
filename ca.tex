@@ -26,17 +26,41 @@
 \usepackage{nicefrac}
 \usepackage{microtype}
 \usepackage{cancel}
-\usepackage{framed}
+
 \iflatexml
-  \newcommand{\faktor}[2]{\left.#1\middle/#2\right.}
-  %This may not be the bes
-  \newcommand{\tab}{\qquad}
-  \newcommand{\widebar}[1]{\overline{#1}}
+  \DeclareGraphicsExtensions{.svg,.pdf}
 \else
+  \DeclareGraphicsExtensions{.pdf}
+\fi
+
+\iflatexml
+
+  \newcommand{\faktor}[2]{{#1}/{#2}}
+
+  % Fix for LaTeXML missing bibchapter environment
+  \makeatletter
+  \@ifundefined{bibchapter}{%
+    \newenvironment{bibchapter}[1][\bibname]{%
+      \chapter*{#1}%
+      \markboth{#1}{#1}%
+    }{}%
+  }{}
+  \makeatother
+
+  \renewenvironment{biblist}
+    {\begin{itemize}}
+    {\end{itemize}}
+
+  \newcommand{\widebar}[1]{\overline{#1}}
+
+\else
+
+  \usepackage{framed}
   \usepackage{vogtwidebar}
   \usepackage{faktor}
   \usepackage{tabto}
   \usepackage{cellspace}
+
 \fi
 
 \usepackage{tikz}
@@ -136,7 +160,12 @@
 %\usepackage[perpage,symbol*]{footmisc}
 
 \iflatexml
-  %
+  % do nothing for savenotes on latexml
+  \newenvironment{savenotes}{%
+    %nothing?
+  }{%
+    %nothing?
+  }
 \else
   % footnotes per page using symbols
   \counterwithout{footnote}{chapter} % Fix footnotes starting at 2 on the first page of a chapter.
@@ -152,9 +181,10 @@
   }
   \renewcommand{\thefootnote}{\safe@fnsymbol{footnote}}
   \makeatother
+
+  \usepackage{footnote}
 \fi
 
-\usepackage{footnote}
 
 % Enumitem extra penalties
 \setlist[enumerate]{beginpenalty=100,midpenalty=-5}
@@ -336,12 +366,21 @@
 %\newcommand{\neededexmark}{$\blacklozenge$}
 %\newcommand{\optneededexmark}{$\lozenge$}
 
-\newenvironment{exbox}{%
+\iflatexml
+  %no framed for latexml
+  \newenvironment{exbox}{%
+    %nothing?
+  }{%
+    %nothing?
+  }
+\else
+  \newenvironment{exbox}{%
     \def\FrameCommand{\vrule width 1pt \relax\hspace{10pt}}%
     \MakeFramed{\advance\hsize-\width\FrameRestore}%
-}{%
+  }{%
     \endMakeFramed
-}
+  }
+\fi
 
 \newenvironment{exparts}{%
     \leavevmode\begin{enumerate}[a),noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt]
@@ -353,21 +392,37 @@
 }{%
     \end{enumerate}
 }
-\newenvironment{expartshor}[1]{%
+\iflatexml
+  \newenvironment{expartshor}{%
+    \leavevmode\begin{enumerate}[a),noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt]
+  }{%
+    \end{enumerate}
+  }
+\else
+  \newenvironment{expartshor}[1]{%
     \begingroup%
     \NumTabs{#1}%
     \leavevmode%
     \par%
     \begin{enumerate*}[a),itemjoin={\tab}]
-}{%
+  }{%
     \end{enumerate*}\endgroup\par
-}
+  }
+\fi
 
 \newenvironment{myfig}{%
 \begin{figure}[h!t]
 \noindent\rule{\textwidth}{0.5pt}\vspace{12pt}\par\centering}%
 {\par\noindent\rule{\textwidth}{0.5pt}
 \end{figure}}
+
+
+% first argument is the figure name (without pdf_t) second argument is alttext
+\iflatexml
+  \newcommand{\mypdftfig}[2]{\includegraphics[alt={#2}]{figures/#1-pdftfig}}
+\else
+  \newcommand{\mypdftfig}[2]{\subimport*{figures/}{#1.pdf_t}}
+\fi
 
 \newenvironment{myepigraph}{%
     \begin{quote}%
@@ -431,7 +486,11 @@
 \noindent\hspace*{\centeroffset}\makebox[0pt][l]{\begin{minipage}{\textwidth}
 \begin{flushright}
 {\Huge\bfseries \sffamily Guide to Cultivating Complex Analysis}
+\iflatexml
+\noindent\rule{\textwidth}{5pt}\\[2.5ex]
+\else
 \noindent\rule[-1ex]{\textwidth}{5pt}\\[2.5ex]
+\fi
 \hfill\emph{\Large \sffamily Working the Complex Field}
 \end{flushright}
 \end{minipage}}
@@ -491,9 +550,9 @@ Copyright \copyright 2019--2026 Ji{\v r}\'i Lebl
 %\begin{floatingfigure}{1.4in}
 %\vspace{-0.05in}
 \noindent
-\includegraphics[width=1.38in]{figures/license}
+\includegraphics[width=1.38in,artifact]{figures/license}
 \quad
-\includegraphics[width=1.38in]{figures/license2}
+\includegraphics[width=1.38in,artifact]{figures/license2}
 %\end{floatingfigure}
 
 \bigskip
@@ -1135,12 +1194,12 @@ bc+ad
 \end{equation*}
 The matrices
 \begin{equation*}
-1 \quad ``{}={}'' \quad
+1 \quad \text{``}{}={}\text{''} \quad
 \begin{bmatrix}
 1 & 0 \\
 0 & 1
 \end{bmatrix} \qquad \text{and} \qquad
-i \quad ``{}={}'' \quad
+i \quad \text{``}{}={}\text{''} \quad
 \begin{bmatrix}
 0 & -1 \\
 1 & 0
@@ -1240,9 +1299,9 @@ e^{x+iy}
 e^x\cos y + i e^x \sin y .
 \end{equation*}
 \begin{myfig}
-\includegraphics{figures/realexp}
+\includegraphics[alt={ALTTEXT}]{figures/realexp}
 \qquad
-\includegraphics{figures/imagexp}
+\includegraphics[alt={ALTTEXT}]{figures/imagexp}
 \caption{Graphs of the real part (left) and imaginary part (right)
 of the complex exponential $e^z = e^{x+iy}$.
 The plot of the real exponential ($y=0$)
@@ -1328,7 +1387,7 @@ z = r e^{i\theta} = r\cos \theta + i r\sin \theta  = x+iy .
 \end{equation*}
 
 \begin{myfig}
-\subimport*{figures/}{polarcoords.pdf_t}
+\mypdftfig{polarcoords}{ALTTEXT}
 \caption{Polar coordinates.\label{fig:polarcoords}}
 \end{myfig}
 
@@ -1415,7 +1474,7 @@ Some mathematicians sacrifice the
 positive real axis and let $\theta$ be in the range $[0,2\pi)$.
 
 \begin{myfig}
-\includegraphics{figures/arggraph}
+\includegraphics[alt={ALTTEXT}]{figures/arggraph}
 \caption{Graph of the principal branch of argument.\label{fig:arggraph}}
 \end{myfig}
 
@@ -1488,7 +1547,7 @@ $2k\pi < \Im z \leq 2(k+1)\pi$ in a one-to-one fashion
 onto $\C \setminus \{ 0 \}$.
 
 \begin{myfig}
-\includegraphics{figures/expplotlines}
+\includegraphics[alt={ALTTEXT}]{figures/expplotlines}
 \caption{Horizontal and vertical lines, and a horizontal and a vertical
 strip, mapped by the exponential.  Note that
 each horizontal line only goes to a ray from the
@@ -1554,7 +1613,7 @@ could be the great circle distance, \exampleref{ms:greatcircle}.
 Both distances would lead to the same topology and so the same limits.
 
 \begin{myfig}
-\includegraphics{figures/riemannsphere}
+\includegraphics[alt={ALTTEXT}]{figures/riemannsphere}
 \caption{Stereographic projection of the sphere $S^2$ to the complex
 plane.\label{fig:riemannsphere}}
 \end{myfig}
@@ -1780,7 +1839,7 @@ Translations and dilations both take $\infty$ to $\infty$.
 The inversion swaps $\infty$ and $0$.
 
 \begin{myfig}
-\subimport*{figures/}{inversion.pdf_t}
+\mypdftfig{inversion}{ALTTEXT}
 \caption{Complex inversion.\label{fig:inversion}}
 \end{myfig}
 
@@ -1819,7 +1878,7 @@ is then defined as the quotient
 \begin{equation*}
 \C \bP^1
 \overset{\text{def}}{=}
-\faktor{\C^2 \setminus \{ 0\}}{\sim} \ .
+\faktor{\C^2 \setminus \{ 0\}}{\mathord{\sim}} \ .
 \end{equation*}
 In other words, $\C \bP^1$ is the set of \myquote{complex lines through the
 origin} in $\C^2$, or yet in other words,
@@ -1829,15 +1888,15 @@ subspaces of $\C^2$.
 We identify $\C\bP^1$ with $\C_\infty$ in the following
 way.  Denote by
 \glsadd{not:CP1pt}%
-$[z:w] \in \C \bP^1$
+$[z \mathrel{:} w] \in \C \bP^1$
 the equivalence class (under $\sim$) of vectors in $\C^2 \setminus \{0\}$
 that contains $(z,w) \in \C^2 \setminus \{0\}$.
 Define the bijection $\Psi \colon \C_\infty \to \C \bP^1$ as
 \begin{equation*}
 \Psi(z) =
 \begin{cases}
-[z:1] & \text{if } z \in \C , \\
-[1:0] & \text{if } z=\infty .
+[z \mathrel{:} 1] & \text{if } z \in \C , \\
+[1 \mathrel{:} 0] & \text{if } z=\infty .
 \end{cases}
 \end{equation*}
 
@@ -1867,21 +1926,21 @@ First, $\Psi \circ f$ for $z \in \C \setminus \bigl\{ \nicefrac{-d}{c} \bigr\}$
 is equal to
 \begin{equation*}
 \Psi \circ f(z) =
-\left[\frac{a z + b}{c z + d}: 1 \right]
+\left[\frac{a z + b}{c z + d} \mathrel{:} 1 \right]
 =
-\left[a z + b: c z + d \right] ,
+\left[a z + b \mathrel{:} c z + d \right] ,
 \end{equation*}
 where the second equality follows by definition of $\sim$.
 When $z = \nicefrac{-d}{c}$, then $cz+d = 0$, and
-$\Psi\circ f(z) = \Psi(\infty) = [1:0] = [az+b : cz+d]$ as well.
+$\Psi\circ f(z) = \Psi(\infty) = [1 \mathrel{:} 0] = [az+b \mathrel{:} cz+d]$ as well.
 
 Let us consider $\Psi \circ f \circ \Psi^{-1}$.
-If $w \neq 0$, then $[z:w] = [ \nicefrac{z}{w}:1 ]$.  So
+If $w \neq 0$, then $[z \mathrel{:} w] = [ \nicefrac{z}{w} \mathrel{:} 1 ]$.  So
 \begin{equation*}
-\Psi \circ f \circ \Psi^{-1} \bigl([z:w]\bigr) =
+\Psi \circ f \circ \Psi^{-1} \bigl([z \mathrel{:} w]\bigr) =
 \Psi \circ f \left(\frac{z}{w}\right) =
-\left[a \frac{z}{w} + b : c \frac{z}{w} + d \right] =
-\left[a z + b w: c z + d w \right] .
+\left[a \frac{z}{w} + b \mathrel{:} c \frac{z}{w} + d \right] =
+\left[a z + b w \mathrel{:} c z + d w \right] .
 \end{equation*}
 And one checks that the same equality holds if $w=0$.
 As
@@ -1901,7 +1960,7 @@ $\C^2 \setminus \{ 0 \}$ to $\C^2 \setminus \{ 0 \}$.
 Let $\pi \colon \C^2 \setminus \{ 0 \} \to \C \bP^1$ be the map\footnote{The
 \myquote{quotient map} or the \myquote{natural projection.}}
 $\pi \bigl( (z,w) \bigr) =
-[z:w]$.  The following commutative diagram\footnote{A diagram is
+[z \mathrel{:} w]$.  The following commutative diagram\footnote{A diagram is
 commutative if taking two different routes in the picture
 gives the same map.}
 may
@@ -1940,7 +1999,7 @@ to $-i$ is larger than the distance from $z$ to $i$.  It is straightforward
 plane geometry to see that $z \in \bH$.  See
 \figureref{fig:cayleydisc}.
 \begin{myfig}
-\subimport*{figures/}{cayleydisc.pdf_t}
+\mypdftfig{cayleydisc}{ALTTEXT}
 \caption{Why does the Cayley map take $\bH$ to $\D$.\label{fig:cayleydisc}}
 \end{myfig}
 \end{example}
@@ -3219,7 +3278,7 @@ we can take the angle to be the signed angle starting at one vector and
 ending at the other vector. 
 
 \begin{myfig}
-\subimport*{figures/}{conform.pdf_t}
+\mypdftfig{conform}{ALTTEXT}
 \caption{Preserving angles (and orientation).\label{fig:conform}}
 \end{myfig}
 
@@ -3381,7 +3440,7 @@ $\{ z \in \C : \Re z \leq 0, \Im z \geq 0 \}$
 to the closed lower half-plane $\{ z \in \C : \Im z \leq 0 \}$.
 
 \begin{myfig}
-\includegraphics{figures/zsqplot}
+\includegraphics[alt={ALTTEXT}]{figures/zsqplot}
 \caption{What $z^2$ does to the sector
 $\frac{-\pi}{4} \leq \Arg z \leq \frac{\pi}{4}$, $\sabs{z} <
 1.1$.\label{fig:zsqplot}}
@@ -3407,7 +3466,7 @@ spaced out on a circle of radius $r^{1/n}$, see
 called the \emph{\myindex{roots of unity}}.
 
 \begin{myfig}
-\subimport*{figures/}{roots.pdf_t}
+\mypdftfig{roots}{ALTTEXT}
 \caption{The eight $8$\textsuperscript{th} roots of a positive number $r$:
 $r^{1/8}$, $r^{1/8} e^{i \pi / 4}$,  $r^{1/8} e^{i \pi / 2}$,
 etc.\label{fig:roots}}
@@ -3544,7 +3603,7 @@ $\sabs{z-p} > R$, where $R$ is defined by \eqref{eq:rconvdef}.
 \end{prop}
 
 \begin{myfig}
-\subimport*{figures/}{radiusconvcomplex.pdf_t}
+\mypdftfig{radiusconvcomplex}{ALTTEXT}
 \caption{Radius of convergence.\label{fig:radiusconvcomplex}}
 \end{myfig}
 
@@ -3602,7 +3661,7 @@ $\{ \sabs{c_n} r^n \}$ for a smaller $\Delta_r(p)$, which only gets us convergen
 in $\Delta_s(p)$.  See \figureref{fig:threediscs}.  But since $s$ and $r$
 are arbitrary, we get convergence in~$\Delta_R(p)$.
 \begin{myfig}
-\subimport*{figures/}{threediscs.pdf_t}
+\mypdftfig{threediscs}{ALTTEXT}
 \caption{The three discs from the convergence proof.\label{fig:threediscs}}
 \end{myfig}
 
@@ -4328,7 +4387,7 @@ on $t \in (0,1)$, $\gamma'(t) = 1$, and so
 $\lim_{t \uparrow 1} \gamma'(t) = 1$.  Similarly,
 $\lim_{t \downarrow 1} \gamma'(t) = i$, and so on.
 \begin{myfig}
-\includegraphics{figures/squarepath}
+\includegraphics[alt={ALTTEXT}]{figures/squarepath}
 \caption{The path $\gamma$ traversing the unit square.\label{fig:squarepath}}
 \end{myfig}
 \end{example}
@@ -4379,7 +4438,7 @@ For $n \in \Z$, we claim that
 \end{equation*}
 
 \begin{myfig}
-\includegraphics{figures/circlepath}
+\includegraphics[alt={ALTTEXT}]{figures/circlepath}
 \caption{The path $\gamma$ traversing the circle.\label{fig:circlepath}}
 \end{myfig}
 
@@ -5148,7 +5207,7 @@ Do note that we have defined a triangle as the solid triangle, including
 the inside.
 
 \begin{myfig}
-\subimport*{figures/}{triang.pdf_t}
+\mypdftfig{triang}{ALTTEXT}
 \caption{Positively oriented triangle.%
 \label{fig:triang}}
 \end{myfig}
@@ -5213,7 +5272,7 @@ c =
 \end{equation*}
 
 \begin{myfig}
-\subimport*{figures/}{trianggoursat.pdf_t}
+\mypdftfig{trianggoursat}{ALTTEXT}
 \caption{Cutting a triangle into four triangles of half the size.%
 \label{fig:trianggoursat}}
 \end{myfig}
@@ -5392,7 +5451,7 @@ $z \in U$.  See \figureref{fig:starshaped}.
 \end{defn}
 
 \begin{myfig}
-\subimport*{figures/}{starshaped.pdf_t}
+\mypdftfig{starshaped}{ALTTEXT}
 \caption{A domain that is star-like with respect to $z_0$.\label{fig:starshaped}}
 \end{myfig}
 
@@ -5455,7 +5514,7 @@ with vertices $z_0$, $z$, and $z+h$
 is in $U$, see \figureref{fig:triangantidef}
 (and \exerciseref{exercise:triangleinstarlike}).
 \begin{myfig}
-\subimport*{figures/}{triangantidef.pdf_t}
+\mypdftfig{triangantidef}{ALTTEXT}
 \caption{Star-like domain and the triangle with vertices
 $z_0$, $z$, and $z+h$.\label{fig:triangantidef}}
 \end{myfig}
@@ -5641,7 +5700,7 @@ The two resulting regions between $\alpha$ and $\gamma$
 give closed paths $c_1$ and $c_2$ with the counterclockwise
 orientations marked in the figure.
 \begin{myfig}
-\subimport*{figures/}{disccauchy.pdf_t}
+\mypdftfig{disccauchy}{ALTTEXT}
 \caption{Connecting $\gamma$ and $\alpha$.%
 \label{fig:disccauchy}}
 \end{myfig}
@@ -5922,7 +5981,7 @@ the size of the derivatives of a function just from knowing how far away from a 
 remains holomorphic.
 
 \begin{myfig}
-\subimport*{figures/}{largestr.pdf_t}
+\mypdftfig{largestr}{ALTTEXT}
 \caption{The largest disc around $p$ that fits in $U$
 is where the series at $p$
 for a holomorphic $f \colon U \to \C$ converges.%
@@ -7003,7 +7062,7 @@ Clearly $K \subset K' \subset U$.
 See \figureref{fig:kkprime}.
 
 \begin{myfig}
-\subimport*{figures/}{kkprime.pdf_t}
+\mypdftfig{kkprime}{ALTTEXT}
 \caption{Enlarging the set $K$ by half the distance to the boundary.  One of
 the closed discs $\overline{\Delta_{d/2}(p)}$ is marked in dashed line.\label{fig:kkprime}}
 \end{myfig}
@@ -7309,7 +7368,7 @@ See \figureref{fig:varphiplot} for an example of what $\varphi_a$ does to the di
 Next, we prove that up to a rotation, all automorphisms of $\D$ are
 $\varphi_a$.
 \begin{myfig}
-\includegraphics{figures/varphiplot}
+\includegraphics[alt={ALTTEXT}]{figures/varphiplot}
 \caption{What $\varphi_a$ does to the unit disc when $a=-0.4$.   The positions of $a$ and $0=\varphi_a(a)$ are marked with dots.%
 \label{fig:varphiplot}}
 \end{myfig}
@@ -7553,9 +7612,9 @@ what sort of things are being plugged into it.
 
 
 \begin{myfig}
-\includegraphics{figures/logrealgraph}
+\includegraphics[alt={ALTTEXT}]{figures/logrealgraph}
 \qquad
-\includegraphics{figures/arggraph2}
+\includegraphics[alt={ALTTEXT}]{figures/arggraph2}
 \caption{\myquote{Graphs} of the real part (left) and imaginary part (right)
 of the complex logarithm $\log z = \log \sabs{z} + i \arg z$.  The imaginary
 part is an infinite spiral, but only two turns are pictured.  A path on the
@@ -7633,7 +7692,7 @@ off.  We will see this procedure used more formally in just a moment.
 
 %Used in two places
 \begin{myfig}
-\subimport*{figures/}{followbranch.pdf_t}
+\mypdftfig{followbranch}{ALTTEXT}
 \caption{Following a branch.
 The branches are defined in the discs
 (they do not have to be discs).
@@ -7791,7 +7850,7 @@ components.
 See \figureref{fig:indexconstant} for example.
 
 \begin{myfig}
-\subimport*{figures/}{indexconstant.pdf_t}
+\mypdftfig{indexconstant}{ALTTEXT}
 \caption{Components of $\C \setminus \Gamma$ with the 
 winding number around points in those components
 marked.\label{fig:indexconstant}}
@@ -8275,7 +8334,7 @@ See \figureref{fig:anyantidef}.
 \end{proof}
 
 \begin{myfig}
-\subimport*{figures/}{anyantidef.pdf_t}
+\mypdftfig{anyantidef}{ALTTEXT}
 \caption{Existence of a primitive in a simply connected
 domain with $\Delta_r(q)$ marked.\label{fig:anyantidef}}
 \end{myfig}
@@ -8644,7 +8703,7 @@ around the smaller ($s_1$) circle clockwise.
 See \figureref{fig:twoannuli}.
 
 \begin{myfig}
-\subimport*{figures/}{twoannuli.pdf_t}
+\mypdftfig{twoannuli}{ALTTEXT}
 \caption{The two annuli, the smaller annulus is shaded darker.  The two
 pieces of $\Gamma$ are noted with the circular arrows.\label{fig:twoannuli}}
 \end{myfig}
@@ -9013,7 +9072,7 @@ We also write $\gamma_s$, where $\gamma_s(t) = H(t,s)$, for the paths in the hom
 \end{defn}
 
 \begin{myfig}
-\subimport*{figures/}{homotopy.pdf_t}
+\mypdftfig{homotopy}{ALTTEXT}
 \caption{Homotopy of two closed paths $\gamma_0$ and
 $\gamma_1$ with intermediate paths $\gamma_s$ marked in gray.\label{fig:homotopy}}
 \end{myfig}
@@ -9236,7 +9295,7 @@ the path in \figureref{fig:homologousnothomotopic}
 is not homotopic to a constant but is homologous to the zero chain.
 
 \begin{myfig}
-\subimport*{figures/}{homologousnothomotopic.pdf_t}
+\mypdftfig{homologousnothomotopic}{ALTTEXT}
 \caption{A path that is homologous to the zero chain in $\C \setminus \{
 -1,1\}$ but not homotopic to a constant in
 $\C \setminus \{ -1,1 \}$.\label{fig:homologousnothomotopic}}
@@ -9563,7 +9622,7 @@ $\overline{\Delta_r(z)} \subset U$.  Green's now applies
 for the cycle $\Gamma - \partial \Delta_r(z)$.
 See \figureref{fig:cauchypompeiu}.
 \begin{myfig}
-\subimport*{figures/}{cauchy-pompeiu.pdf_t}
+\mypdftfig{cauchy-pompeiu}{ALTTEXT}
 \caption{Proof of Cauchy--Pompeiu.\label{fig:cauchypompeiu}}
 \end{myfig}
 We compute
@@ -9750,7 +9809,7 @@ Again in either case,
 $\gamma \cap W$ is in the closure of both components and we could
 have made $W$ arbitrarily small.
 \begin{myfig}
-\subimport*{figures/}{localjordan.pdf_t}
+\mypdftfig{localjordan}{ALTTEXT}
 \caption{A path locally divides the plane into two pieces.
 The first case, $\Re \gamma'(t) > 0$ for all $t$, is on the left,
 and the second case,
@@ -9824,7 +9883,7 @@ ray going horizontally left from $q$.  Note that $R$ intersects $\gamma$ exactly
 once.
 See \figureref{fig:rayjordan}.
 \begin{myfig}
-\subimport*{figures/}{rayjordan.pdf_t}
+\mypdftfig{rayjordan}{ALTTEXT}
 \caption{A ray that goes from the inside of $\gamma$ and intersects $\gamma$
 only once.\label{fig:rayjordan}}
 \end{myfig}
@@ -9931,7 +9990,7 @@ close to $p$, and hence by connectedness $U$ is in the exterior of
 $\gamma_j$.
 See \figureref{fig:gammas}.
 \begin{myfig}
-\subimport*{figures/}{gammas.pdf_t}
+\mypdftfig{gammas}{ALTTEXT}
 \caption{The curves comprising the boundary.\label{fig:gammas}}
 \end{myfig}
 
@@ -10890,7 +10949,7 @@ $\overline{\Delta_{r_j}(w_j)} \subset U$ for all $j$.
 See \figureref{fig:residues}.
 
 \begin{myfig}
-\subimport*{figures/}{residues.pdf_t}
+\mypdftfig{residues}{ALTTEXT}
 \caption{Proof of the residue theorem by putting small discs around all
 singularities.  Note that $n(\Gamma;w_1) = 1$, $n(\Gamma;w_2)=0$, and
 $n(\Gamma;w_3) = 2$.\label{fig:residues}}
@@ -11043,7 +11102,7 @@ Assume $r > 1$.
 See \figureref{fig:rhalfcircle}.
 
 \begin{myfig}
-\subimport*{figures/}{rhalfcircle.pdf_t}
+\mypdftfig{rhalfcircle}{ALTTEXT}
 \caption{The cycle $\Gamma_r$.\label{fig:rhalfcircle}}
 \end{myfig}
 
@@ -11605,7 +11664,7 @@ walks
 around the tree $k$ times.  See \figureref{fig:dogandtree}.
 
 \begin{myfig}
-\subimport*{figures/}{dogandtree.pdf_t}
+\mypdftfig{dogandtree}{ALTTEXT}
 \caption{Dog and tree proof of Rouch\'e's theorem.\label{fig:dogandtree}}
 \end{myfig}
 
@@ -12975,7 +13034,7 @@ upper half-disc to the unit disc.  You will explicitly construct this map in
 \exerciseref{exercise:explicitriemann}.
 
 \begin{myfig}
-\includegraphics{figures/riemannmap}
+\includegraphics[alt={ALTTEXT}]{figures/riemannmap}
 \caption{The Riemann map for the upper half-disc with $p=(\sqrt{2}-1)i$.%
 \label{fig:riemannmap}}
 \end{myfig}
@@ -13345,7 +13404,7 @@ $K$ can have multiple components, and of course that vague intuitive ideas are
 nice, but we need to actually do some grubby computation to prove anything.
 
 \begin{myfig}
-\subimport*{figures/}{cyclearoundcompact.pdf_t}
+\mypdftfig{cyclearoundcompact}{ALTTEXT}
 \caption{The idea of the proof: The complement of $K$ with infinity goes to
 the inside of the disc by the Riemann mapping theorem.  The inversion is the
 $\varphi$ and $\psi$ is the mapping from Riemann's theorem.
@@ -14199,7 +14258,7 @@ z \mapsto \frac{1}{2\pi} \Re \left(
 \frac{1+z}{1-z}\right).
 \end{equation*}
 \begin{myfig}
-\includegraphics{figures/poisson-graph}
+\includegraphics[alt={ALTTEXT}]{figures/poisson-graph}
 \caption{Graph of the Poisson kernel on $\D$.
 The pole at $z=1$ is cut off at $2$.%
 \label{fig:poissongraph}}
@@ -14225,7 +14284,7 @@ $P_r$ as a function of $\theta$ for a fixed $r$.
 See \figureref{fig:poisson2dgraph}.
 
 \begin{myfig}
-\includegraphics[width=0.5\textwidth]{figures/poisson-kernel.pdf}
+\includegraphics[width=0.5\textwidth, alt={ALTTEXT}]{figures/poisson-kernel}
 \caption{The graph of $P_r$ as a function of $\theta$ on $[-\pi,\pi]$ for
 $r=0.5$, $r=0.7$, and $r=0.85$.\label{fig:poisson2dgraph}}
 \end{myfig}
@@ -14471,7 +14530,7 @@ See \figureref{fig:proofofdirichlet}.
 Therefore, $Pf$ is
 continuous at $z_0$.
 \begin{myfig}
-\subimport*{figures/}{proofofdirichlet.pdf_t}
+\mypdftfig{proofofdirichlet}{ALTTEXT}
 \caption{Continuity of $Pf$ at $z_0$.\label{fig:proofofdirichlet}}
 \end{myfig}
 \end{proof}
@@ -14767,7 +14826,7 @@ mean-value property on $\Delta_r(p)$, we get a contradiction
 
 \begin{myfig}
 %Note this figure is used later as well
-\subimport*{figures/}{meanvalue.pdf_t}
+\mypdftfig{meanvalue}{ALTTEXT}
 \caption{The discs $\Delta_s(q)$ and $\Delta_r(p)$ and the set
 $X$.\label{fig:meanvalue}}
 \end{myfig}
@@ -15011,7 +15070,7 @@ Not all the discs need to be used.
 The proof is illustrated in \figureref{fig:harnacksgeneral}.
 
 \begin{myfig}
-\subimport*{figures/}{harnacksgeneral.pdf_t}
+\mypdftfig{harnacksgeneral}{ALTTEXT}
 \caption{A chain of discs with centers $z_1,z_2,z_3,z_4$ connecting
 $\zeta$ to $\xi$ in $K$ (marked in a darker shade).  Midpoints of the segments
 between $z_j$ and $z_{j+1}$ are marked as well.
@@ -15443,7 +15502,7 @@ Curves other than the real line can be considered by composing with a
 biholomorphic map.
 
 \begin{myfig}
-\subimport*{figures/}{schwarzreflection.pdf_t}
+\mypdftfig{schwarzreflection}{ALTTEXT}
 \caption{Schwarz reflection principle.\label{fig:schwarzreflection}}
 \end{myfig}
 
@@ -15632,7 +15691,7 @@ Graphs of real-valued functions of a real variable
 are also much easier to draw than graphs of functions on $\C$.
 
 \begin{myfig}
-\subimport*{figures/}{convexfunc.pdf_t}
+\mypdftfig{convexfunc}{ALTTEXT}
 \caption{A convex function.\label{fig:convexfunc}}
 \end{myfig}
 
@@ -16118,7 +16177,7 @@ The maximum principle shows that
 for all $z \in \overline{\Delta}$ and all $t > 0$.
 
 \begin{myfig}
-\subimport*{figures/}{radosthm.pdf_t}
+\mypdftfig{radosthm}{ALTTEXT}
 \caption{Proof of Rad\'o's theorem.\label{fig:radosthm}}
 \end{myfig}
 
@@ -17090,7 +17149,7 @@ in $U$.  That is a contradiction.  Hence,
 $\sabs{a^1_n-p_n}$ goes to $0$.
 
 \begin{myfig}
-\subimport*{figures/}{weiergeneral.pdf_t}
+\mypdftfig{weiergeneral}{ALTTEXT}
 \caption{The sequence $\{ a_n \}$ with respect to $D$.  The 
 points of $\{ a_n \}$ that lie in $D$ are the $\{ a^1_n \}$ and for those we
 pick the $\{ p_n \}$, which will lie at the closest place on the boundary of
@@ -17499,7 +17558,7 @@ and $\Delta_{2r}(z_j) \cap K = \emptyset$ for all $j$.
 See \figureref{fig:rungepolepush}.
 
 \begin{myfig}
-\subimport*{figures/}{rungepolepush.pdf_t}
+\mypdftfig{rungepolepush}{ALTTEXT}
 \caption{Pole pushing from $p$ to $q$.\label{fig:rungepolepush}}
 \end{myfig}
 
@@ -17858,7 +17917,7 @@ So $p \in \widehat{K}$.
 \end{proof}
 
 \begin{myfig}
-\subimport*{figures/}{fillholes.pdf_t}
+\mypdftfig{fillholes}{ALTTEXT}
 \caption{Polynomial hull is \myquote{filling holes.}\label{fig:fillholes}}
 \end{myfig}
 
@@ -18311,7 +18370,7 @@ several triangles, each of which lies on one side of the line $L$ and
 intersects $L$ either at a vertex or along a side.  See \figureref{fig:splittriang}.
 
 \begin{myfig}
-\subimport*{figures/}{splittriang.pdf_t}
+\mypdftfig{splittriang}{ALTTEXT}
 \caption{Splitting triangles to use Morera.\label{fig:splittriang}}
 \end{myfig}
 
@@ -18604,7 +18663,7 @@ then $\varphi_j\bigl(\gamma(t)\bigr) = f_t\bigl(\gamma(t)\bigr)$.
 
 %Used in two places
 \begin{myfig}
-\subimport*{figures/}{followbranch.pdf_t}
+\mypdftfig{followbranch}{ALTTEXT}
 \caption{Analytic continuation with finitely many discs.  The endpoints of
 the subintervals are marked.\label{fig:followbranch2}}
 \end{myfig}
@@ -18867,7 +18926,7 @@ We also write $\gamma_s$, where $\gamma_s(t) = H(t,s)$, for the paths in the hom
 \end{defn}
 
 \begin{myfig}
-\subimport*{figures/}{homotopyfixed.pdf_t}
+\mypdftfig{homotopyfixed}{ALTTEXT}
 \caption{Fixed-endpoint homotopy of two paths $\gamma_0$ and
 $\gamma_1$ with intermediate paths marked in gray.\label{fig:homotopyfixed}}
 \end{myfig}
@@ -19164,7 +19223,7 @@ $x$ to $y$ is the same as the distance from $y$ to $x$.  The triangle
 inequality \ref{metric:triang} has the interpretation given in
 \figureref{fig:mstriang}.
 \begin{myfig}
-\subimport*{figures/}{ms-triang.pdf_t}
+\mypdftfig{ms-triang}{ALTTEXT}
 \caption{Diagram of the triangle inequality in metric spaces.\label{fig:mstriang}}
 \end{myfig}
 
@@ -19396,7 +19455,7 @@ The triangle inequality is harder to prove.  It requires a bit more
 trigonometry and linear algebra than we wish to indulge in right now,
 so we leave it without proof.
 \begin{myfig}
-\subimport*{figures/}{spheremetric.pdf_t}
+\mypdftfig{spheremetric}{ALTTEXT}
 \caption{The great circle distance on the unit sphere.\label{fig:spheremetric}}
 \end{myfig}
 \end{example}
@@ -19655,7 +19714,7 @@ open neighborhood.
 \end{defn}
 
 \begin{myfig}
-\subimport*{figures/}{msopenset.pdf_t}
+\mypdftfig{msopenset}{ALTTEXT}
 \caption{Open set in a metric space.  Note that $\delta$ depends on $x$.\label{fig:msopenset}}
 \end{myfig}
 
@@ -19786,7 +19845,7 @@ So $B(y,\alpha) \subset B(x,\delta)$,
 and so $B(x,\delta)$ is open.
 
 \begin{myfig}
-\subimport*{figures/}{ballisopen.pdf_t}
+\mypdftfig{ballisopen}{ALTTEXT}
 \caption{Proof that $B(x,\delta)$ is open: $B(y,\alpha) \subset
 B(x,\delta)$ with the triangle inequality illustrated.\label{fig:ballisopen}}
 \end{myfig}
@@ -19991,7 +20050,7 @@ S =
 The proposition is illustrated in \figureref{fig:disconsubset}.
 
 \begin{myfig}
-\subimport*{figures/}{disconsubset.pdf_t}
+\mypdftfig{disconsubset}{ALTTEXT}
 \caption{Disconnected subset.  Note that $U_1 \cap U_2$ need
 not be empty, but $U_1 \cap U_2 \cap S = \emptyset$.\label{fig:disconsubset}}
 \end{myfig}
@@ -20068,7 +20127,7 @@ $S$ is connected.
 \end{proof}
 
 \begin{myfig}
-\subimport*{figures/}{intervalcon.pdf_t}
+\mypdftfig{intervalcon}{ALTTEXT}
 \caption{Proof that an interval is connected.\label{fig:intervalcon}}
 \end{myfig}
 
@@ -20243,7 +20302,7 @@ $B(x,\delta) \cap A^c$ are both nonempty.
 \end{prop}
 
 \begin{myfig}
-\subimport*{figures/}{msboundary.pdf_t}
+\mypdftfig{msboundary}{ALTTEXT}
 \caption{Boundary is the set where every ball contains points in the set and
 also its complement.\label{fig:msboundary}}
 \end{myfig}
@@ -20369,7 +20428,7 @@ Otherwise, the sequence
 See \figureref{fig:sequence-convergence-metric} for an idea of
 the definition.
 \begin{myfig}
-\includegraphics{figures/sequence-convergence-metric}
+\includegraphics[alt={ALTTEXT}]{figures/sequence-convergence-metric}
 \caption{Sequence converging to $p$.  The first 10 points 
 are shown and $M=7$ for this $\epsilon$.\label{fig:sequence-convergence-metric}}
 \end{myfig}
@@ -20922,9 +20981,9 @@ See right-hand side of \figureref{fig:compactbndclosed}.
 \end{proof}
 
 \begin{myfig}
-\subimport*{figures/}{compactbnd.pdf_t}
+\mypdftfig{compactbnd}{ALTTEXT}
 \qquad \qquad
-\subimport*{figures/}{compactclosed.pdf_t}
+\mypdftfig{compactclosed}{ALTTEXT}
 \caption{Proving compact set is bounded (left) and closed (right).\label{fig:compactbndclosed}}
 \end{myfig}
 
@@ -20996,7 +21055,7 @@ arbitrary we are done.
 \end{proof}
 
 \begin{myfig}
-\subimport*{figures/}{lebesguedelta.pdf_t}
+\mypdftfig{lebesguedelta}{ALTTEXT}
 \caption{Proof of Lebesgue covering lemma.
 Note that $B(y,\nicefrac{\epsilon}{2}) \subset
 B(x,\epsilon)$ by triangle inequality.\label{fig:lebesguedelta}}
@@ -21090,7 +21149,7 @@ such that $B(x_n,\delta) \subset U_{\lambda_n}$.
 See \figureref{fig:seqcompactiscompact}.
 
 \begin{myfig}
-\subimport*{figures/}{seqcompactiscompact.pdf_t}
+\mypdftfig{seqcompactiscompact}{ALTTEXT}
 \caption{Covering $K$ by $U_{\lambda}$.  The points
 $x_1,x_2,x_3,x_4$, 
 the three sets 
@@ -21436,7 +21495,7 @@ Show that $f$ is not continuous.
 \end{exbox}
 
 \begin{myfig}
-\includegraphics{figures/xyxsqysq}
+\includegraphics[alt={ALTTEXT}]{figures/xyxsqysq}
 \caption{Graph of $\frac{xy}{x^2+y^2}$.\label{fig:xyxsqysq}}
 \end{myfig}
 
@@ -21675,7 +21734,7 @@ See \figureref{fig:mscontfuncpt}.
 In other words, $f^{-1}(U)$ is a not-necessarily-open neighborhood of $c$.
 
 \begin{myfig}
-\subimport*{figures/}{mscontfuncpt.pdf_t}
+\mypdftfig{mscontfuncpt}{ALTTEXT}
 \caption{For every neighborhood $U$ of $f(c)$, the set $f^{-1}(U)$ contains an open
 neighborhood $W$ of $c$.\label{fig:mscontfuncpt}}
 \end{myfig}
@@ -22066,7 +22125,7 @@ we must find an $N$ that works for all $x \in S$.  See
 It can easily be seen that uniform convergence implies pointwise
 convergence.  The converse does not hold.
 \begin{myfig}
-\includegraphics{figures/uniformconv}
+\includegraphics[alt={ALTTEXT}]{figures/uniformconv}
 \caption{In uniform convergence,
 for $n \geq N$,
 the functions $f_n$ are within a strip of $\pm\epsilon$ from $f$.%
@@ -22468,7 +22527,7 @@ and that sequence does not converge even pointwise:
 For example, $f_n'(\pi) = {(-1)}^n$.
 Furthermore, $f_n'(0) = 1$ for all $n$, which does converge, but not to $0$.
 \begin{myfig}
-\includegraphics{figures/conv1nsinxn}
+\includegraphics[alt={ALTTEXT}]{figures/conv1nsinxn}
 \caption{Graphs of $\frac{\sin(nx)}{n}$ for
 $n=1,2,\ldots,10$, with higher $n$ in lighter gray.%
 \label{fig:conv1nsinxn}}
@@ -22935,7 +22994,7 @@ also extends to a continuous function of $x$ and $y$
 for $(x,y) \in [0,1] \times [0,1]$ (also in the exercise).
 See \figureref{fig:diffunderexample}.
 \begin{myfig}
-\includegraphics{figures/diffunderexample}
+\includegraphics[alt={ALTTEXT}]{figures/diffunderexample}
 \caption{The graph $z= \frac{x^y-1}{\ln(x)}$ on $[0,1] \times [0,1]$.\label{fig:diffunderexample}}
 \end{myfig}
 
@@ -23172,7 +23231,7 @@ every $x \in U$, we say that $f$ is \emph{(real) differentiable}.  See
 \end{defn}
 
 \begin{myfig}
-\includegraphics{figures/svder}
+\includegraphics[alt={ALTTEXT}]{figures/svder}
 \caption{Illustration of a derivative for a function $f \colon \R^2 \to \R$.  The vector $h$ is shown
 in the $x_1x_2$-plane based at $(x_1,x_2)$, and the vector
 $Ah \in \R^1$ is shown along the $y$ direction.\label{fig:svder}}
@@ -23317,7 +23376,7 @@ and
 \begin{equation*}
 \frac{\norm{\alpha f(p+h) - \alpha f(p) - \alpha Df|_p h}}{\snorm{h}}
 =
-\sabs{\alpha} \frac{\norm{f(p+h))-f(p) - Df|_ph}}{\snorm{h}} .
+\sabs{\alpha} \frac{\norm{f(p+h)-f(p) - Df|_ph}}{\snorm{h}} .
 \qedhere
 \end{equation*}
 \end{proof}
@@ -23751,14 +23810,14 @@ $\snorm{h} < \delta$.  Then $\snorm{h'} \leq \snorm{h} < \delta$.
 Note that $Ah = A' h' + tv$.
 \begin{equation*}
 \begin{split}
-\lVert f(p+h) &- f(p) - Ah \rVert
+& \snorm{f(p+h) - f(p) - Ah}
 \\
-& = \snorm{f(p+h' + t e_n) - f(p+h') - tv + f(p+h') - f(p) - A' h'}
+& \qquad = \snorm{f(p+h' + t e_n) - f(p+h') - tv + f(p+h') - f(p) - A' h'}
 \\
-& \leq \snorm{f(p+h' + t e_n) - f(p+h') -tv} + \snorm{f(p+h') - f(p) -
+& \qquad \leq \snorm{f(p+h' + t e_n) - f(p+h') -tv} + \snorm{f(p+h') - f(p) -
 A' h'}
 \\
-& \leq \snorm{f(p+h' + t e_n) - f(p+h') -tv} + \epsilon \snorm{h'} .
+& \qquad \leq \snorm{f(p+h' + t e_n) - f(p+h') -tv} + \epsilon \snorm{h'} .
 \end{split}
 \end{equation*}
 As all the partial derivatives exist, by the mean value theorem,
@@ -23833,7 +23892,7 @@ continuously differentiable.
 \end{exbox}
 
 \begin{myfig}
-\includegraphics{figures/xyxsqysq}
+\includegraphics[alt={ALTTEXT}]{figures/xyxsqysq}
 \caption{Graph of $\frac{xy}{x^2+y^2}$.\label{fig:xyxsqysqvol2}}
 \end{myfig}
 
@@ -23966,7 +24025,7 @@ Dg|_y = {\bigl(Df|_x\bigr)}^{-1}, \qquad \text{for all } x \in V, y = f(x).
 \end{thm}
 
 \begin{myfig}
-\subimport*{figures/}{inversefuncRn.pdf_t}
+\mypdftfig{inversefuncRn}{ALTTEXT}
 \caption{Setup of the inverse function theorem in $\R^n$.\label{fig:inversefuncRn}}
 \end{myfig}
 
@@ -24062,7 +24121,7 @@ $f(x) = y$ and $f(x+h) = y+k$.
 In other words, $g(y) = x$ and $g(y+k) = x+h$.  See
 \figureref{fig:inversefuncRn2}.
 \begin{myfig}
-\subimport*{figures/}{inversefuncRn2.pdf_t}
+\mypdftfig{inversefuncRn2}{ALTTEXT}
 \caption{Proving that $g$ is differentiable.\label{fig:inversefuncRn2}}
 \end{myfig}
 
@@ -24443,13 +24502,18 @@ Y .
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%\cleardoublepage  
-\clearpage  
-\phantomsection
-\addcontentsline{toc}{chapter}{\indexname}  
-\microtypesetup{protrusion=false}
-\printindex
-\microtypesetup{protrusion=true}
+\iflatexml
+  %no index?
+
+\else
+  %\cleardoublepage  
+  \clearpage  
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\indexname}  
+  \microtypesetup{protrusion=false}
+  \printindex
+  \microtypesetup{protrusion=true}
+\fi
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -24461,23 +24525,27 @@ Y .
 % that printindex does a clearpage which screws up the delayed write18
 % that glossaries sets up
 %
+\iflatexml
+ %nothing, no glossary
 
-\begingroup
-\renewcommand{\pagelistname}{Page}
-\setglossarystyle{long3colheader}
-% correctly set up with cellspace
-\renewenvironment{theglossary}%
-  {\setlength\cellspacetoplimit{4pt}
-   \setlength\cellspacebottomlimit{4pt}
-   \setlength\LTleft{0pt}
-   \setlength\LTright{0pt}
-   \markboth{LIST OF NOTATION}{LIST OF NOTATION}
-   \begin{longtable}{Sl @{\extracolsep{\fill}} Sl @{\extracolsep{\fill}} Sl}}%
-  {\end{longtable}}%
-\cleardoublepage
-\microtypesetup{protrusion=false}
-\printglossary[title=List of Notation] 
-\microtypesetup{protrusion=true}
-\endgroup
+\else
+  \begingroup
+  \renewcommand{\pagelistname}{Page}
+  \setglossarystyle{long3colheader}
+  % correctly set up with cellspace
+  \renewenvironment{theglossary}%
+    {\setlength\cellspacetoplimit{4pt}
+     \setlength\cellspacebottomlimit{4pt}
+     \setlength\LTleft{0pt}
+     \setlength\LTright{0pt}
+     \markboth{LIST OF NOTATION}{LIST OF NOTATION}
+     \begin{longtable}{Sl @{\extracolsep{\fill}} Sl @{\extracolsep{\fill}} Sl}}%
+    {\end{longtable}}%
+  \cleardoublepage
+  \microtypesetup{protrusion=false}
+  \printglossary[title=List of Notation] 
+  \microtypesetup{protrusion=true}
+  \endgroup
+\fi
 
 \end{document}
