@@ -1,0 +1,5 @@
+.ltx_page_main {
+  max-width: 75ch; /* Limits text width to roughly 75 characters */
+  margin: 0 auto;  /* Centers the text column on the page */
+  padding: 1rem;   /* Adds breathing room on mobile screens */
+}
