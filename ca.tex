@@ -2,11 +2,8 @@
 
 %FIXME: for PRINT run for lulu or kdp, search for %PRINT
 
-% Safely define \iflatexml if latexml.sty wasn't loaded
-%\expandafter\ifx\csname iflatexml\endcsname\relax
-%  \newif\iflatexml
-%  \latexmlfalse
-%\fi
+% We can compile with latexml, though in that case
+% the list of notations and index does not work.
 \IfFileExists{latexml.sty}{%
   \usepackage{latexml}%
 }{%
@@ -36,20 +33,6 @@
 \iflatexml
 
   \newcommand{\faktor}[2]{{#1}/{#2}}
-
-  % Fix for LaTeXML missing bibchapter environment
-  \makeatletter
-  \@ifundefined{bibchapter}{%
-    \newenvironment{bibchapter}[1][\bibname]{%
-      \chapter*{#1}%
-      \markboth{#1}{#1}%
-    }{}%
-  }{}
-  \makeatother
-
-  \renewenvironment{biblist}
-    {\begin{itemize}}
-    {\end{itemize}}
 
   \newcommand{\widebar}[1]{\overline{#1}}
 
@@ -421,7 +404,7 @@
 \iflatexml
   \newcommand{\mypdftfig}[2]{\includegraphics[alt={#2}]{figures/#1-pdftfig}}
 \else
-  \newcommand{\mypdftfig}[2]{\subimport*{figures/}{#1.pdf_t}}
+  \newcommand{\mypdftfig}[2]{\import{figures/}{#1.pdf_t}}
 \fi
 
 \newenvironment{myepigraph}{%
@@ -1299,7 +1282,10 @@ e^{x+iy}
 e^x\cos y + i e^x \sin y .
 \end{equation*}
 \begin{myfig}
-\mypdftfig{realimagexp}{ALTTEXT}
+\mypdftfig{realimagexp}{Two 3D surface plots side by side:
+the real part and the imaginary part of e to the z,
+both oscillating in y and growing in x,
+with the real exponential curve along y equals 0 drawn in bold.}
 \caption{Graphs of the real part (left) and imaginary part (right)
 of the complex exponential $e^z = e^{x+iy}$.
 The plot of the real exponential ($y=0$)
@@ -1385,7 +1371,9 @@ z = r e^{i\theta} = r\cos \theta + i r\sin \theta  = x+iy .
 \end{equation*}
 
 \begin{myfig}
-\mypdftfig{polarcoords}{ALTTEXT}
+\mypdftfig{polarcoords}{A point r e to the i theta in the plane
+joined to the origin by a segment of length r,
+making angle theta with the positive real axis.}
 \caption{Polar coordinates.\label{fig:polarcoords}}
 \end{myfig}
 
@@ -1472,7 +1460,8 @@ Some mathematicians sacrifice the
 positive real axis and let $\theta$ be in the range $[0,2\pi)$.
 
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/arggraph}
+\includegraphics[alt={3D surface of the principal argument over the plane:
+a spiral ramp that jumps from minus pi to pi along the negative real axis.}]{figures/arggraph}
 \caption{Graph of the principal branch of argument.\label{fig:arggraph}}
 \end{myfig}
 
@@ -1545,7 +1534,12 @@ $2k\pi < \Im z \leq 2(k+1)\pi$ in a one-to-one fashion
 onto $\C \setminus \{ 0 \}$.
 
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/expplotlines}
+\includegraphics[alt={Left: a grid of horizontal and vertical lines
+with a shaded horizontal and a shaded vertical strip.
+Right: their images under the exponential,
+rays from the origin and concentric circles,
+the vertical strip becoming an annulus and the horizontal strip
+a sector.}]{figures/expplotlines}
 \caption{Horizontal and vertical lines, and a horizontal and a vertical
 strip, mapped by the exponential.  Note that
 each horizontal line only goes to a ray from the
@@ -1611,7 +1605,10 @@ could be the great circle distance, \exampleref{ms:greatcircle}.
 Both distances would lead to the same topology and so the same limits.
 
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/riemannsphere}
+\includegraphics[alt={A sphere sitting on a gridded plane through its equator.
+A line from the north pole, marked infinity,
+passes through a point p on the sphere
+and hits the plane at its image xi.}]{figures/riemannsphere}
 \caption{Stereographic projection of the sphere $S^2$ to the complex
 plane.\label{fig:riemannsphere}}
 \end{myfig}
@@ -1837,7 +1834,10 @@ Translations and dilations both take $\infty$ to $\infty$.
 The inversion swaps $\infty$ and $0$.
 
 \begin{myfig}
-\mypdftfig{inversion}{ALTTEXT}
+\mypdftfig{inversion}{Unit circle with a point z outside it.
+1 over z-bar lies inside the circle on the segment
+from the origin to z,
+and 1 over z is its reflection across the real axis.}
 \caption{Complex inversion.\label{fig:inversion}}
 \end{myfig}
 
@@ -1997,7 +1997,9 @@ to $-i$ is larger than the distance from $z$ to $i$.  It is straightforward
 plane geometry to see that $z \in \bH$.  See
 \figureref{fig:cayleydisc}.
 \begin{myfig}
-\mypdftfig{cayleydisc}{ALTTEXT}
+\mypdftfig{cayleydisc}{Shaded upper half-plane H with
+a point z in it, with arrows from z to i and to minus i.
+z is closer to i than to minus i.}
 \caption{Why does the Cayley map take $\bH$ to $\D$.\label{fig:cayleydisc}}
 \end{myfig}
 \end{example}
@@ -3276,7 +3278,9 @@ we can take the angle to be the signed angle starting at one vector and
 ending at the other vector. 
 
 \begin{myfig}
-\mypdftfig{conform}{ALTTEXT}
+\mypdftfig{conform}{Two curves gamma and alpha meeting at p
+at angle theta between their tangent lines,
+and the image curves under f meeting at f of p at the same angle theta.}
 \caption{Preserving angles (and orientation).\label{fig:conform}}
 \end{myfig}
 
@@ -3438,7 +3442,9 @@ $\{ z \in \C : \Re z \leq 0, \Im z \geq 0 \}$
 to the closed lower half-plane $\{ z \in \C : \Im z \leq 0 \}$.
 
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/zsqplot}
+\includegraphics[alt={A polar grid on a sector of opening angle pi over 2
+symmetric about the positive real axis,
+mapped by z squared to a half-disc in the right half-plane.}]{figures/zsqplot}
 \caption{What $z^2$ does to the sector
 $\frac{-\pi}{4} \leq \Arg z \leq \frac{\pi}{4}$, $\sabs{z} <
 1.1$.\label{fig:zsqplot}}
@@ -3464,7 +3470,9 @@ spaced out on a circle of radius $r^{1/n}$, see
 called the \emph{\myindex{roots of unity}}.
 
 \begin{myfig}
-\mypdftfig{roots}{ALTTEXT}
+\mypdftfig{roots}{Eight dots equally spaced around a circle of radius
+r to the 1/8 centered at the origin,
+one of them on the positive real axis.}
 \caption{The eight $8$\textsuperscript{th} roots of a positive number $r$:
 $r^{1/8}$, $r^{1/8} e^{i \pi / 4}$,  $r^{1/8} e^{i \pi / 2}$,
 etc.\label{fig:roots}}
@@ -3601,7 +3609,9 @@ $\sabs{z-p} > R$, where $R$ is defined by \eqref{eq:rconvdef}.
 \end{prop}
 
 \begin{myfig}
-\mypdftfig{radiusconvcomplex}{ALTTEXT}
+\mypdftfig{radiusconvcomplex}{A shaded disc of radius R around p
+labeled series converges absolutely.
+Outside the disc it is labeled series does not converge.}
 \caption{Radius of convergence.\label{fig:radiusconvcomplex}}
 \end{myfig}
 
@@ -3659,7 +3669,8 @@ $\{ \sabs{c_n} r^n \}$ for a smaller $\Delta_r(p)$, which only gets us convergen
 in $\Delta_s(p)$.  See \figureref{fig:threediscs}.  But since $s$ and $r$
 are arbitrary, we get convergence in~$\Delta_R(p)$.
 \begin{myfig}
-\mypdftfig{threediscs}{ALTTEXT}
+\mypdftfig{threediscs}{Three concentric circles centered at p
+with radii s, r, and R, from smallest to largest.}
 \caption{The three discs from the convergence proof.\label{fig:threediscs}}
 \end{myfig}
 
@@ -4385,7 +4396,9 @@ on $t \in (0,1)$, $\gamma'(t) = 1$, and so
 $\lim_{t \uparrow 1} \gamma'(t) = 1$.  Similarly,
 $\lim_{t \downarrow 1} \gamma'(t) = i$, and so on.
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/squarepath}
+\includegraphics[alt={Boundary of the unit square traversed counterclockwise
+starting at the origin, with corners labeled t equals 0, t equals 1, t
+equals 2, t equals 3, and back at the origin t equals 4.}]{figures/squarepath}
 \caption{The path $\gamma$ traversing the unit square.\label{fig:squarepath}}
 \end{myfig}
 \end{example}
@@ -4436,7 +4449,9 @@ For $n \in \Z$, we claim that
 \end{equation*}
 
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/circlepath}
+\includegraphics[alt={Unit circle traversed counterclockwise,
+with t equals 0 and t equals 2 pi at 1, t equals pi over 2 at i, and t
+equals pi at minus 1.}]{figures/circlepath}
 \caption{The path $\gamma$ traversing the circle.\label{fig:circlepath}}
 \end{myfig}
 
@@ -5205,7 +5220,9 @@ Do note that we have defined a triangle as the solid triangle, including
 the inside.
 
 \begin{myfig}
-\mypdftfig{triang}{ALTTEXT}
+\mypdftfig{triang}{Shaded triangle T with vertices a, b, c,
+arrows around its boundary going counterclockwise
+from a to b to c.}
 \caption{Positively oriented triangle.%
 \label{fig:triang}}
 \end{myfig}
@@ -5270,7 +5287,13 @@ c =
 \end{equation*}
 
 \begin{myfig}
-\mypdftfig{trianggoursat}{ALTTEXT}
+\mypdftfig{trianggoursat}{A triangle subdivided into four triangles
+T sub 1, T sub 2, T sub 3, T sub 4 by joining the midpoints of its sides.
+T sub 4 is the triangle in the middle.
+All triangles are oriented counterclockwise,
+and for this the new interior edges are traversed
+in opposite directions when traversing T sub 4 versus the
+other subtriangles.}
 \caption{Cutting a triangle into four triangles of half the size.%
 \label{fig:trianggoursat}}
 \end{myfig}
@@ -5449,7 +5472,9 @@ $z \in U$.  See \figureref{fig:starshaped}.
 \end{defn}
 
 \begin{myfig}
-\mypdftfig{starshaped}{ALTTEXT}
+\mypdftfig{starshaped}{A shaded star-shaped polygonal domain
+with a point z sub 0 joined by straight segments to several points z,
+all segments staying inside the domain.}
 \caption{A domain that is star-like with respect to $z_0$.\label{fig:starshaped}}
 \end{myfig}
 
@@ -5512,7 +5537,10 @@ with vertices $z_0$, $z$, and $z+h$
 is in $U$, see \figureref{fig:triangantidef}
 (and \exerciseref{exercise:triangleinstarlike}).
 \begin{myfig}
-\mypdftfig{triangantidef}{ALTTEXT}
+\mypdftfig{triangantidef}{Shaded domain U containing z sub 0,
+a point z with a small dashed disc around it staying in U,
+and a nearby point z plus h.
+The triangle with vertices z sub 0, z, z plus h lies in U.}
 \caption{Star-like domain and the triangle with vertices
 $z_0$, $z$, and $z+h$.\label{fig:triangantidef}}
 \end{myfig}
@@ -5698,7 +5726,14 @@ The two resulting regions between $\alpha$ and $\gamma$
 give closed paths $c_1$ and $c_2$ with the counterclockwise
 orientations marked in the figure.
 \begin{myfig}
-\mypdftfig{disccauchy}{ALTTEXT}
+\mypdftfig{disccauchy}{A large circle gamma and a small circle alpha around
+z which lies inside.  The circles are joined by two radial segments that cut
+the region between them into two pieces.
+Two closed paths c sub 1 and c sub 2 traverse both circles,
+gamma in the counterclockwise and alpha in the clockwise direction,
+the two cuts are traversed in opposite directions by c sub 1 and c sub 2.
+Two star-like domains are shown, one containing c sub 1 and one
+containing c sub 2, and neither containing z.}
 \caption{Connecting $\gamma$ and $\alpha$.%
 \label{fig:disccauchy}}
 \end{myfig}
@@ -5979,7 +6014,8 @@ the size of the derivatives of a function just from knowing how far away from a 
 remains holomorphic.
 
 \begin{myfig}
-\mypdftfig{largestr}{ALTTEXT}
+\mypdftfig{largestr}{Shaded domain U with a point p and the largest dashed disc
+of radius R centered at p that still fits in U.}
 \caption{The largest disc around $p$ that fits in $U$
 is where the series at $p$
 for a holomorphic $f \colon U \to \C$ converges.%
@@ -7060,7 +7096,11 @@ Clearly $K \subset K' \subset U$.
 See \figureref{fig:kkprime}.
 
 \begin{myfig}
-\mypdftfig{kkprime}{ALTTEXT}
+\mypdftfig{kkprime}{Domain U containing a compact set K whose distance to
+the boundary of U is at least d.
+a larger compact set K-prime still inside U contains K.  A point is marked
+on the boundary of K and a disc of radius d over 2 is centered at that point
+showing how K-prime constructed as the union of such discs.}
 \caption{Enlarging the set $K$ by half the distance to the boundary.  One of
 the closed discs $\overline{\Delta_{d/2}(p)}$ is marked in dashed line.\label{fig:kkprime}}
 \end{myfig}
@@ -7366,7 +7406,10 @@ See \figureref{fig:varphiplot} for an example of what $\varphi_a$ does to the di
 Next, we prove that up to a rotation, all automorphisms of $\D$ are
 $\varphi_a$.
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/varphiplot}
+\includegraphics[alt={Left: unit disc with a polar grid and a line drawing
+of a pig, a dot at a equals minus 0.4.
+Right: image under phi sub a, the drawing distorted
+and moved so the dot is at the origin.}]{figures/varphiplot}
 \caption{What $\varphi_a$ does to the unit disc when $a=-0.4$.   The positions of $a$ and $0=\varphi_a(a)$ are marked with dots.%
 \label{fig:varphiplot}}
 \end{myfig}
@@ -7610,7 +7653,12 @@ what sort of things are being plugged into it.
 
 
 \begin{myfig}
-\mypdftfig{logrealarggraph}{ALTTEXT}
+\mypdftfig{logrealarggraph}{Two 3D surface plots:
+on the left, a funnel-shaped graph of log of the modulus of z,
+on the right, a helicoid-like spiral surface for the argument, two turns shown.
+A path over the unit circle is drawn in bold on both.
+It comes back on itself on the left plot, but moves between
+levels of the helicoid on the right.}
 \caption{\myquote{Graphs} of the real part (left) and imaginary part (right)
 of the complex logarithm $\log z = \log \sabs{z} + i \arg z$.  The imaginary
 part is an infinite spiral, but only two turns are pictured.  A path on the
@@ -7688,7 +7736,8 @@ off.  We will see this procedure used more formally in just a moment.
 
 %Used in two places
 \begin{myfig}
-\mypdftfig{followbranch}{ALTTEXT}
+\mypdftfig{followbranch}{A path through a chain of overlapping dashed discs,
+with marked points on the path inside overlaps of consecutive discs.}
 \caption{Following a branch.
 The branches are defined in the discs
 (they do not have to be discs).
@@ -7846,7 +7895,9 @@ components.
 See \figureref{fig:indexconstant} for example.
 
 \begin{myfig}
-\mypdftfig{indexconstant}{ALTTEXT}
+\mypdftfig{indexconstant}{A closed curve Gamma that crosses itself,
+dividing the plane into regions labeled by winding numbers 0 (unbounded component),
+1, minus 1, and minus 2.}
 \caption{Components of $\C \setminus \Gamma$ with the 
 winding number around points in those components
 marked.\label{fig:indexconstant}}
@@ -8330,7 +8381,10 @@ See \figureref{fig:anyantidef}.
 \end{proof}
 
 \begin{myfig}
-\mypdftfig{anyantidef}{ALTTEXT}
+\mypdftfig{anyantidef}{Shaded domain U with a wiggly path gamma
+from a point p to a point q,
+a disc centered at q inside U,
+and a short segment from q to a point z in that disc.}
 \caption{Existence of a primitive in a simply connected
 domain with $\Delta_r(q)$ marked.\label{fig:anyantidef}}
 \end{myfig}
@@ -8699,7 +8753,11 @@ around the smaller ($s_1$) circle clockwise.
 See \figureref{fig:twoannuli}.
 
 \begin{myfig}
-\mypdftfig{twoannuli}{ALTTEXT}
+\mypdftfig{twoannuli}{Concentric annuli around p:
+a light outer annulus between radii r sub 1 and r sub 2,
+a darker inner annulus between s sub 1 and s sub 2,
+and the point z in the dark annulus.
+Circular arrows mark the orientation of the two boundary circles.}
 \caption{The two annuli, the smaller annulus is shaded darker.  The two
 pieces of $\Gamma$ are noted with the circular arrows.\label{fig:twoannuli}}
 \end{myfig}
@@ -9068,7 +9126,9 @@ We also write $\gamma_s$, where $\gamma_s(t) = H(t,s)$, for the paths in the hom
 \end{defn}
 
 \begin{myfig}
-\mypdftfig{homotopy}{ALTTEXT}
+\mypdftfig{homotopy}{A large closed curve gamma sub 0
+around a small circle gamma sub 1,
+with several gray intermediate curves gamma sub s deforming one into the other.}
 \caption{Homotopy of two closed paths $\gamma_0$ and
 $\gamma_1$ with intermediate paths $\gamma_s$ marked in gray.\label{fig:homotopy}}
 \end{myfig}
@@ -9291,7 +9351,8 @@ the path in \figureref{fig:homologousnothomotopic}
 is not homotopic to a constant but is homologous to the zero chain.
 
 \begin{myfig}
-\mypdftfig{homologousnothomotopic}{ALTTEXT}
+\mypdftfig{homologousnothomotopic}{A closed curve that winds around the points minus 1 and 1
+in a figure-eight-like pattern, going around each point once in each direction.}
 \caption{A path that is homologous to the zero chain in $\C \setminus \{
 -1,1\}$ but not homotopic to a constant in
 $\C \setminus \{ -1,1 \}$.\label{fig:homologousnothomotopic}}
@@ -9618,7 +9679,9 @@ $\overline{\Delta_r(z)} \subset U$.  Green's now applies
 for the cycle $\Gamma - \partial \Delta_r(z)$.
 See \figureref{fig:cauchypompeiu}.
 \begin{myfig}
-\mypdftfig{cauchy-pompeiu}{ALTTEXT}
+\mypdftfig{cauchy-pompeiu}{Shaded domain U with positively oriented
+boundary Gamma,
+and a small lighter disc of radius r around a point z removed from it.}
 \caption{Proof of Cauchy--Pompeiu.\label{fig:cauchypompeiu}}
 \end{myfig}
 We compute
@@ -9805,7 +9868,13 @@ Again in either case,
 $\gamma \cap W$ is in the closure of both components and we could
 have made $W$ arbitrarily small.
 \begin{myfig}
-\mypdftfig{localjordan}{ALTTEXT}
+\mypdftfig{localjordan}{Two boxes W,
+each crossed by two graphs y equals f sub 1 of x
+and y equals f sub 2 of x that meet at one point
+and separate the box into two pieces.
+On the left the graph goes across W, on the right
+the graph goes from the left boundary to the given point and then
+goes back without crossing the first graph.}
 \caption{A path locally divides the plane into two pieces.
 The first case, $\Re \gamma'(t) > 0$ for all $t$, is on the left,
 and the second case,
@@ -9879,7 +9948,8 @@ ray going horizontally left from $q$.  Note that $R$ intersects $\gamma$ exactly
 once.
 See \figureref{fig:rayjordan}.
 \begin{myfig}
-\mypdftfig{rayjordan}{ALTTEXT}
+\mypdftfig{rayjordan}{A complicated closed curve gamma with a horizontal ray
+R going left from a point q inside, crossing gamma exactly once.}
 \caption{A ray that goes from the inside of $\gamma$ and intersects $\gamma$
 only once.\label{fig:rayjordan}}
 \end{myfig}
@@ -9986,7 +10056,9 @@ close to $p$, and hence by connectedness $U$ is in the exterior of
 $\gamma_j$.
 See \figureref{fig:gammas}.
 \begin{myfig}
-\mypdftfig{gammas}{ALTTEXT}
+\mypdftfig{gammas}{A shaded domain U with two holes,
+outer boundary curve gamma sub 1 and the boundary curves gamma sub 2 and
+gamma sub 3 of the holes.}
 \caption{The curves comprising the boundary.\label{fig:gammas}}
 \end{myfig}
 
@@ -10945,7 +11017,9 @@ $\overline{\Delta_{r_j}(w_j)} \subset U$ for all $j$.
 See \figureref{fig:residues}.
 
 \begin{myfig}
-\mypdftfig{residues}{ALTTEXT}
+\mypdftfig{residues}{Closed path Gamma that loops once around w sub 1
+and twice around w sub 3 but not around w sub 2,
+with small circles drawn around each of w sub 1, w sub 2, and w sub 3.}
 \caption{Proof of the residue theorem by putting small discs around all
 singularities.  Note that $n(\Gamma;w_1) = 1$, $n(\Gamma;w_2)=0$, and
 $n(\Gamma;w_3) = 2$.\label{fig:residues}}
@@ -11098,7 +11172,9 @@ Assume $r > 1$.
 See \figureref{fig:rhalfcircle}.
 
 \begin{myfig}
-\mypdftfig{rhalfcircle}{ALTTEXT}
+\mypdftfig{rhalfcircle}{Closed path made of the segment from minus r to r
+on the real axis and the upper half-circle gamma sub r of radius r,
+oriented counterclockwise. i is inside, minus i outside.}
 \caption{The cycle $\Gamma_r$.\label{fig:rhalfcircle}}
 \end{myfig}
 
@@ -11660,7 +11736,11 @@ walks
 around the tree $k$ times.  See \figureref{fig:dogandtree}.
 
 \begin{myfig}
-\mypdftfig{dogandtree}{ALTTEXT}
+\mypdftfig{dogandtree}{Cartoon: a person at f of z walks around a tree with
+a dog on a leash at g of z.
+The leash length, the modulus of f of z minus g of z,
+is shorter than the distance from the person to the tree,
+the modulus of f of z.}
 \caption{Dog and tree proof of Rouch\'e's theorem.\label{fig:dogandtree}}
 \end{myfig}
 
@@ -13030,7 +13110,10 @@ upper half-disc to the unit disc.  You will explicitly construct this map in
 \exerciseref{exercise:explicitriemann}.
 
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/riemannmap}
+\includegraphics[alt={Left: the upper half of the unit disc
+with a polar grid and a dot at p.
+Right: the full unit disc with the image grid
+and the dot moved to the origin.}]{figures/riemannmap}
 \caption{The Riemann map for the upper half-disc with $p=(\sqrt{2}-1)i$.%
 \label{fig:riemannmap}}
 \end{myfig}
@@ -13400,7 +13483,11 @@ $K$ can have multiple components, and of course that vague intuitive ideas are
 nice, but we need to actually do some grubby computation to prove anything.
 
 \begin{myfig}
-\mypdftfig{cyclearoundcompact}{ALTTEXT}
+\mypdftfig{cyclearoundcompact}{Left: a compact set K containing 0 inside a domain U,
+with a closed curve around K, and the point infinity.
+Right: the image under psi composed with phi,
+a disc whose interior is the image of the complement of K,
+with infinity going to 0 and a circle near the boundary.}
 \caption{The idea of the proof: The complement of $K$ with infinity goes to
 the inside of the disc by the Riemann mapping theorem.  The inversion is the
 $\varphi$ and $\psi$ is the mapping from Riemann's theorem.
@@ -14254,7 +14341,8 @@ z \mapsto \frac{1}{2\pi} \Re \left(
 \frac{1+z}{1-z}\right).
 \end{equation*}
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/poisson-graph}
+\includegraphics[alt={3D surface plot of the Poisson kernel over the unit disc:
+nearly flat except for a sharp spike near the boundary point 1.}]{figures/poisson-graph}
 \caption{Graph of the Poisson kernel on $\D$.
 The pole at $z=1$ is cut off at $2$.%
 \label{fig:poissongraph}}
@@ -14280,7 +14368,10 @@ $P_r$ as a function of $\theta$ for a fixed $r$.
 See \figureref{fig:poisson2dgraph}.
 
 \begin{myfig}
-\includegraphics[width=0.5\textwidth, alt={ALTTEXT}]{figures/poisson-kernel}
+\includegraphics[width=0.5\textwidth, alt={Three bell-shaped curves of
+P sub r for theta from minus pi to pi, with the peak at 0.
+The larger the r,
+the taller and narrower the peak.}]{figures/poisson-kernel}
 \caption{The graph of $P_r$ as a function of $\theta$ on $[-\pi,\pi]$ for
 $r=0.5$, $r=0.7$, and $r=0.85$.\label{fig:poisson2dgraph}}
 \end{myfig}
@@ -14526,7 +14617,10 @@ See \figureref{fig:proofofdirichlet}.
 Therefore, $Pf$ is
 continuous at $z_0$.
 \begin{myfig}
-\mypdftfig{proofofdirichlet}{ALTTEXT}
+\mypdftfig{proofofdirichlet}{Part of the unit disc near the boundary,
+with a boundary point z sub 0,
+a nearby boundary point e to the i theta within angle delta of z sub 0,
+and an interior point z equals r e to the i theta within distance delta of it.}
 \caption{Continuity of $Pf$ at $z_0$.\label{fig:proofofdirichlet}}
 \end{myfig}
 \end{proof}
@@ -14821,8 +14915,11 @@ mean-value property on $\Delta_r(p)$, we get a contradiction
 \end{equation*}
 
 \begin{myfig}
-%Note this figure is used later as well
-\mypdftfig{meanvalue}{ALTTEXT}
+\mypdftfig{meanvalue}{A large disc of radius s centered at q
+containing a set X and a point p which is the point of X
+closest to the boundary of the disc,
+a smaller disc of radius r centered at p contained in the
+large disc.}
 \caption{The discs $\Delta_s(q)$ and $\Delta_r(p)$ and the set
 $X$.\label{fig:meanvalue}}
 \end{myfig}
@@ -15066,7 +15163,14 @@ Not all the discs need to be used.
 The proof is illustrated in \figureref{fig:harnacksgeneral}.
 
 \begin{myfig}
-\mypdftfig{harnacksgeneral}{ALTTEXT}
+\mypdftfig{harnacksgeneral}{Shaded domain U containing
+a darkly shaded set that includes points
+z and xi,
+and a chain of four overlapping small discs
+centered at z sub 1 through z sub 4
+connecting points zeta and xi,
+with larger dashed discs of twice the radius around them still
+being in U.}
 \caption{A chain of discs with centers $z_1,z_2,z_3,z_4$ connecting
 $\zeta$ to $\xi$ in $K$ (marked in a darker shade).  Midpoints of the segments
 between $z_j$ and $z_{j+1}$ are marked as well.
@@ -15498,7 +15602,9 @@ Curves other than the real line can be considered by composing with a
 biholomorphic map.
 
 \begin{myfig}
-\mypdftfig{schwarzreflection}{ALTTEXT}
+\mypdftfig{schwarzreflection}{A domain symmetric about the real axis,
+its upper half labeled U plus containing z, lower half containing z-bar,
+and the segment L on the real axis in bold.}
 \caption{Schwarz reflection principle.\label{fig:schwarzreflection}}
 \end{myfig}
 
@@ -15687,7 +15793,9 @@ Graphs of real-valued functions of a real variable
 are also much easier to draw than graphs of functions on $\C$.
 
 \begin{myfig}
-\mypdftfig{convexfunc}{ALTTEXT}
+\mypdftfig{convexfunc}{A convex upward curve y equals f of x
+and a line y equals g of x crossing it at x equals alpha and x equals beta.
+Between the two crossings, the line lies above the curve.}
 \caption{A convex function.\label{fig:convexfunc}}
 \end{myfig}
 
@@ -16173,7 +16281,11 @@ The maximum principle shows that
 for all $z \in \overline{\Delta}$ and all $t > 0$.
 
 \begin{myfig}
-\mypdftfig{radosthm}{ALTTEXT}
+\mypdftfig{radosthm}{A disc split into a part Delta-prime
+where f is nonzero and a shaded part W where f is zero.
+Labels note t log of the modulus of f is negative on the boundary and P u
+minus u is zero there,
+and that t log of the modulus of f is minus infinity on W.}
 \caption{Proof of Rad\'o's theorem.\label{fig:radosthm}}
 \end{myfig}
 
@@ -17145,7 +17257,11 @@ in $U$.  That is a contradiction.  Hence,
 $\sabs{a^1_n-p_n}$ goes to $0$.
 
 \begin{myfig}
-\mypdftfig{weiergeneral}{ALTTEXT}
+\mypdftfig{weiergeneral}{Domain U with boundary drawn as a thick dotted line,
+a dashed region D near the boundary,
+scattered points a sub n, and points p sub n on the boundary of U
+that are the closest points on the boundary for the points
+in the sequence a in D.}
 \caption{The sequence $\{ a_n \}$ with respect to $D$.  The 
 points of $\{ a_n \}$ that lie in $D$ are the $\{ a^1_n \}$ and for those we
 pick the $\{ p_n \}$, which will lie at the closest place on the boundary of
@@ -17554,7 +17670,11 @@ and $\Delta_{2r}(z_j) \cap K = \emptyset$ for all $j$.
 See \figureref{fig:rungepolepush}.
 
 \begin{myfig}
-\mypdftfig{rungepolepush}{ALTTEXT}
+\mypdftfig{rungepolepush}{A shaded compact set K, and a chain of overlapping discs,
+centered at points z sub 1, which equals p, z sub 2, and z sub 3 which
+equals q, lying in the complement of K.
+Larger dashed circles of twice the radius surround them but still do
+not touch K.}
 \caption{Pole pushing from $p$ to $q$.\label{fig:rungepolepush}}
 \end{myfig}
 
@@ -17913,7 +18033,8 @@ So $p \in \widehat{K}$.
 \end{proof}
 
 \begin{myfig}
-\mypdftfig{fillholes}{ALTTEXT}
+\mypdftfig{fillholes}{Left: a shaded set K with several holes.
+Right: the same set with the holes filled in labeled K-hat.}
 \caption{Polynomial hull is \myquote{filling holes.}\label{fig:fillholes}}
 \end{myfig}
 
@@ -18366,7 +18487,12 @@ several triangles, each of which lies on one side of the line $L$ and
 intersects $L$ either at a vertex or along a side.  See \figureref{fig:splittriang}.
 
 \begin{myfig}
-\mypdftfig{splittriang}{ALTTEXT}
+\mypdftfig{splittriang}{Two triangles cut by the real line.
+In each, the triangle is split along the real line into smaller triangles lying on one side.
+On the left the real line cuts the triangle in the middle and so
+the lower part must still be subdivided to obtain triangles.  On the
+right, the real line goes through one of the vertices and so we already have
+two triangles.} 
 \caption{Splitting triangles to use Morera.\label{fig:splittriang}}
 \end{myfig}
 
@@ -18659,7 +18785,8 @@ then $\varphi_j\bigl(\gamma(t)\bigr) = f_t\bigl(\gamma(t)\bigr)$.
 
 %Used in two places
 \begin{myfig}
-\mypdftfig{followbranch}{ALTTEXT}
+\mypdftfig{followbranch}{A path through a chain of overlapping dashed discs,
+with marked points on the path inside overlaps of consecutive discs.}
 \caption{Analytic continuation with finitely many discs.  The endpoints of
 the subintervals are marked.\label{fig:followbranch2}}
 \end{myfig}
@@ -18922,7 +19049,9 @@ We also write $\gamma_s$, where $\gamma_s(t) = H(t,s)$, for the paths in the hom
 \end{defn}
 
 \begin{myfig}
-\mypdftfig{homotopyfixed}{ALTTEXT}
+\mypdftfig{homotopyfixed}{Two paths gamma sub 0 and gamma sub 1 from p to q,
+with several gray intermediate paths between them,
+all sharing the endpoints p and q.}
 \caption{Fixed-endpoint homotopy of two paths $\gamma_0$ and
 $\gamma_1$ with intermediate paths marked in gray.\label{fig:homotopyfixed}}
 \end{myfig}
@@ -19219,7 +19348,9 @@ $x$ to $y$ is the same as the distance from $y$ to $x$.  The triangle
 inequality \ref{metric:triang} has the interpretation given in
 \figureref{fig:mstriang}.
 \begin{myfig}
-\mypdftfig{ms-triang}{ALTTEXT}
+\mypdftfig{ms-triang}{A triangle with vertices x, y, z and sides d of x
+comma z, d of y comma z, d of x comma y.
+The direct path from x to z is labeled shorter and the path through y longer.}
 \caption{Diagram of the triangle inequality in metric spaces.\label{fig:mstriang}}
 \end{myfig}
 
@@ -19451,7 +19582,8 @@ The triangle inequality is harder to prove.  It requires a bit more
 trigonometry and linear algebra than we wish to indulge in right now,
 so we leave it without proof.
 \begin{myfig}
-\mypdftfig{spheremetric}{ALTTEXT}
+\mypdftfig{spheremetric}{A sphere with center 0 and two points x and y on it.
+The angle theta between the radii to x and y is marked.}
 \caption{The great circle distance on the unit sphere.\label{fig:spheremetric}}
 \end{myfig}
 \end{example}
@@ -19710,7 +19842,8 @@ open neighborhood.
 \end{defn}
 
 \begin{myfig}
-\mypdftfig{msopenset}{ALTTEXT}
+\mypdftfig{msopenset}{Shaded open set V with a point x and a small ball
+centered at x of radius delta inside V.}
 \caption{Open set in a metric space.  Note that $\delta$ depends on $x$.\label{fig:msopenset}}
 \end{myfig}
 
@@ -19841,7 +19974,10 @@ So $B(y,\alpha) \subset B(x,\delta)$,
 and so $B(x,\delta)$ is open.
 
 \begin{myfig}
-\mypdftfig{ballisopen}{ALTTEXT}
+\mypdftfig{ballisopen}{Ball centered at x of radius delta
+containing a point y and a smaller ball centered at y of radius alpha
+containing a point z.
+There is a dashed triangle shown with vertices x, y, and z.}
 \caption{Proof that $B(x,\delta)$ is open: $B(y,\alpha) \subset
 B(x,\delta)$ with the triangle inequality illustrated.\label{fig:ballisopen}}
 \end{myfig}
@@ -20046,7 +20182,9 @@ S =
 The proposition is illustrated in \figureref{fig:disconsubset}.
 
 \begin{myfig}
-\mypdftfig{disconsubset}{ALTTEXT}
+\mypdftfig{disconsubset}{Two dark regions forming the set S, each covered by
+one of two dotted open sets U sub 1 and U sub 2.
+The open sets overlap, but not on S.}
 \caption{Disconnected subset.  Note that $U_1 \cap U_2$ need
 not be empty, but $U_1 \cap U_2 \cap S = \emptyset$.\label{fig:disconsubset}}
 \end{myfig}
@@ -20123,7 +20261,12 @@ $S$ is connected.
 \end{proof}
 
 \begin{myfig}
-\mypdftfig{intervalcon}{ALTTEXT}
+\mypdftfig{intervalcon}{A segment of the real line from x to y covered by
+two intervals U sub 1 and U sub 2 with U sub 1 coming in from the left
+and U sub 2 coming in from the right.  The point z in the middle is the
+lower endpoint of U sub 2.  A point w is shown to be in the intersection
+of U sub 1 and U sub 2 and also being inside an interval from
+z minus delta to z plus delta.}
 \caption{Proof that an interval is connected.\label{fig:intervalcon}}
 \end{myfig}
 
@@ -20298,7 +20441,9 @@ $B(x,\delta) \cap A^c$ are both nonempty.
 \end{prop}
 
 \begin{myfig}
-\mypdftfig{msboundary}{ALTTEXT}
+\mypdftfig{msboundary}{Shaded set A below a line marked as its boundary, its complement above it.
+A ball of radius delta centered at a boundary point x contains points of both
+A and its complement.}
 \caption{Boundary is the set where every ball contains points in the set and
 also its complement.\label{fig:msboundary}}
 \end{myfig}
@@ -20424,7 +20569,9 @@ Otherwise, the sequence
 See \figureref{fig:sequence-convergence-metric} for an idea of
 the definition.
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/sequence-convergence-metric}
+\includegraphics[alt={Scattered points x sub 1 through x sub 10
+and a dotted circle of radius epsilon around p.
+The points from x sub 7 onward lie inside the circle.}]{figures/sequence-convergence-metric}
 \caption{Sequence converging to $p$.  The first 10 points 
 are shown and $M=7$ for this $\epsilon$.\label{fig:sequence-convergence-metric}}
 \end{myfig}
@@ -20977,9 +21124,12 @@ See right-hand side of \figureref{fig:compactbndclosed}.
 \end{proof}
 
 \begin{myfig}
-\mypdftfig{compactbnd}{ALTTEXT}
-\qquad \qquad
-\mypdftfig{compactclosed}{ALTTEXT}
+\mypdftfig{compactbndclosed}{On the left: a compact set K with nested balls
+centered at p of radius 1, 2, and 3, the largest ball containing K.
+On the right: a compact set K and a point x on its boundary, with
+the nested complements of the closed balls centered at x
+of shrinking radii 1, one half, one third, one quarter shaded.
+None of these complements covers K.}
 \caption{Proving compact set is bounded (left) and closed (right).\label{fig:compactbndclosed}}
 \end{myfig}
 
@@ -21051,7 +21201,11 @@ arbitrary we are done.
 \end{proof}
 
 \begin{myfig}
-\mypdftfig{lebesguedelta}{ALTTEXT}
+\mypdftfig{lebesguedelta}{Open set U sub lambda containing a ball centered
+at x of radius epsilon,
+with two smaller balls of radius epsilon over 2 centered at x and y both
+within the larger ball and y being within epsilon over 2 of x,
+and also a ball of radius 1 over n centered at y.}
 \caption{Proof of Lebesgue covering lemma.
 Note that $B(y,\nicefrac{\epsilon}{2}) \subset
 B(x,\epsilon)$ by triangle inequality.\label{fig:lebesguedelta}}
@@ -21145,7 +21299,10 @@ such that $B(x_n,\delta) \subset U_{\lambda_n}$.
 See \figureref{fig:seqcompactiscompact}.
 
 \begin{myfig}
-\mypdftfig{seqcompactiscompact}{ALTTEXT}
+\mypdftfig{seqcompactiscompact}{A shaded compact set K with points x sub 1
+to x sub 4, balls of radius delta around them, and dotted open sets U sub
+lambda sub 1, U sub lambda sub 2, U sub lambda sub 3 covering the balls.
+the point x sub 4 is outside of the three open sets.}
 \caption{Covering $K$ by $U_{\lambda}$.  The points
 $x_1,x_2,x_3,x_4$, 
 the three sets 
@@ -21491,7 +21648,8 @@ Show that $f$ is not continuous.
 \end{exbox}
 
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/xyxsqysq}
+\includegraphics[alt={3D surface plot of x y over x squared plus y squared:
+a saddle-like surface with a twisting discontinuity at the origin.}]{figures/xyxsqysq}
 \caption{Graph of $\frac{xy}{x^2+y^2}$.\label{fig:xyxsqysq}}
 \end{myfig}
 
@@ -21730,7 +21888,9 @@ See \figureref{fig:mscontfuncpt}.
 In other words, $f^{-1}(U)$ is a not-necessarily-open neighborhood of $c$.
 
 \begin{myfig}
-\mypdftfig{mscontfuncpt}{ALTTEXT}
+\mypdftfig{mscontfuncpt}{On the left, the set f inverse of U containing a smaller neighborhood W of c.
+On the right, an open set U around f of c.
+An arrow f maps c to f of c.}
 \caption{For every neighborhood $U$ of $f(c)$, the set $f^{-1}(U)$ contains an open
 neighborhood $W$ of $c$.\label{fig:mscontfuncpt}}
 \end{myfig}
@@ -22121,7 +22281,9 @@ we must find an $N$ that works for all $x \in S$.  See
 It can easily be seen that uniform convergence implies pointwise
 convergence.  The converse does not hold.
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/uniformconv}
+\includegraphics[alt={A thick curve f between two dashed curves
+f plus epsilon and f minus epsilon,
+and a wiggly curve f sub n staying within the dashed band.}]{figures/uniformconv}
 \caption{In uniform convergence,
 for $n \geq N$,
 the functions $f_n$ are within a strip of $\pm\epsilon$ from $f$.%
@@ -22523,7 +22685,12 @@ and that sequence does not converge even pointwise:
 For example, $f_n'(\pi) = {(-1)}^n$.
 Furthermore, $f_n'(0) = 1$ for all $n$, which does converge, but not to $0$.
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/conv1nsinxn}
+\includegraphics[alt={Overlaid sine curves sin of n x quantity over n
+for n from 1 to 10,
+with amplitude decreasing and frequency increasing as n grows.
+One can see for example that at x equals pi, the graphs
+cross the x axis either upwards or downwards but
+always at the same angle.}]{figures/conv1nsinxn}
 \caption{Graphs of $\frac{\sin(nx)}{n}$ for
 $n=1,2,\ldots,10$, with higher $n$ in lighter gray.%
 \label{fig:conv1nsinxn}}
@@ -22990,7 +23157,8 @@ also extends to a continuous function of $x$ and $y$
 for $(x,y) \in [0,1] \times [0,1]$ (also in the exercise).
 See \figureref{fig:diffunderexample}.
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/diffunderexample}
+\includegraphics[alt={3D surface plot over the unit square that rises from 0
+along the edges at x equals 0 and y equals 0 up to 1 at the corner 1 comma 1.}]{figures/diffunderexample}
 \caption{The graph $z= \frac{x^y-1}{\ln(x)}$ on $[0,1] \times [0,1]$.\label{fig:diffunderexample}}
 \end{myfig}
 
@@ -23227,7 +23395,9 @@ every $x \in U$, we say that $f$ is \emph{(real) differentiable}.  See
 \end{defn}
 
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/svder}
+\includegraphics[alt={A curved surface y equals f of x sub 1 comma x sub 2
+drawn over the x sub 1 x sub 2 plane with its tangent plane at a point,
+a vector h in the plane below, and the corresponding vertical change Ah.}]{figures/svder}
 \caption{Illustration of a derivative for a function $f \colon \R^2 \to \R$.  The vector $h$ is shown
 in the $x_1x_2$-plane based at $(x_1,x_2)$, and the vector
 $Ah \in \R^1$ is shown along the $y$ direction.\label{fig:svder}}
@@ -23888,7 +24058,8 @@ continuously differentiable.
 \end{exbox}
 
 \begin{myfig}
-\includegraphics[alt={ALTTEXT}]{figures/xyxsqysq}
+\includegraphics[alt={3D surface plot of x y over x squared plus y squared:
+a saddle-like surface with a twisting discontinuity at the origin.}]{figures/xyxsqysq}
 \caption{Graph of $\frac{xy}{x^2+y^2}$.\label{fig:xyxsqysqvol2}}
 \end{myfig}
 
@@ -24021,7 +24192,10 @@ Dg|_y = {\bigl(Df|_x\bigr)}^{-1}, \qquad \text{for all } x \in V, y = f(x).
 \end{thm}
 
 \begin{myfig}
-\mypdftfig{inversefuncRn}{ALTTEXT}
+\mypdftfig{inversefuncRn}{A set U with a smaller neighborhood V of p mapped
+by f onto W which equals f of V and contains f of p,
+with a point x in V and y in f of V, and
+with arrows f and g going between p and f of p and between x and y.}
 \caption{Setup of the inverse function theorem in $\R^n$.\label{fig:inversefuncRn}}
 \end{myfig}
 
@@ -24117,7 +24291,9 @@ $f(x) = y$ and $f(x+h) = y+k$.
 In other words, $g(y) = x$ and $g(y+k) = x+h$.  See
 \figureref{fig:inversefuncRn2}.
 \begin{myfig}
-\mypdftfig{inversefuncRn2}{ALTTEXT}
+\mypdftfig{inversefuncRn2}{Two sets V and W with f mapping x to y and
+x plus h to y plus k,
+and g mapping back in the opposite direction.}
 \caption{Proving that $g$ is differentiable.\label{fig:inversefuncRn2}}
 \end{myfig}
 
@@ -24380,119 +24556,80 @@ Y .
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%FIXME: else I don't get links, weird
-%\def\MR#1{\relax\ifhmode\unskip\spacefactor3000 \space\fi%
-  %\href{http://www.ams.org/mathscinet-getitem?mr=#1}{MR#1}}
-\def\myDOI#1{\href{http://dx.doi.org/#1}{#1}}
-
-
 
 %FIXME
 %\cleardoublepage  
 \clearpage
-\phantomsection
-\addcontentsline{toc}{chapter}{Further Reading}
-\markboth{FURTHER READING}{FURTHER READING}
-\begin{bibchapter}[Further Reading] \label{ch:furtherreading}
 
 %Here we list useful books for extra reading.
 
-\begin{biblist}[\normalsize]
+\renewcommand{\bibname}{Further Reading}
+\begin{thebibliography}{W9}
+\label{ch:furtherreading}
+\addcontentsline{toc}{chapter}{Further Reading}
+\markboth{FURTHER READING}{FURTHER READING}
+\normalsize
 
-\bib{Boas}{book}{
-   author={Boas, Ralph P.},
-   title={Invitation to complex analysis},
-   series={MAA Textbooks},
-   edition={2},
-   note={Revised by Harold P.\ Boas},
-   publisher={Mathematical Association of America, Washington, DC},
-   date={2010},
-   pages={xiv+327},
-   isbn={978-0-88385-764-9},
-   review={\MR{2674618}},
-}
+\bibitem[B]{Boas}
+Ralph P. Boas,
+\emph{Invitation to complex analysis}, 2nd ed.,
+MAA Textbooks,
+Mathematical Association of America, Washington, DC, 2010.
+Revised by Harold P.\ Boas.
+\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2674618}{MR2674618}
 
-\bib{Conway1}{book}{
-   author={Conway, John B.},
-   title={Functions of one complex variable},
-   series={Graduate Texts in Mathematics},
-   volume={11},
-   edition={2},
-   publisher={Springer-Verlag, New York-Berlin},
-   date={1978},
-   pages={xiii+317},
-   isbn={0-387-90328-3},
-   review={\MR{503901}},
-}
+\bibitem[C1]{Conway1}
+John B. Conway,
+\emph{Functions of one complex variable}, 2nd ed.,
+Graduate Texts in Mathematics, vol.~11,
+Springer-Verlag, New York-Berlin, 1978.
+\href{https://mathscinet.ams.org/mathscinet-getitem?mr=503901}{MR503901}
 
-\bib{Conway2}{book}{
-   author={Conway, John B.},
-   title={Functions of one complex variable. II},
-   series={Graduate Texts in Mathematics},
-   volume={159},
-   publisher={Springer-Verlag, New York},
-   date={1995},
-   pages={xvi+394},
-   isbn={0-387-94460-5},
-   review={\MR{1344449}},
-   doi={10.1007/978-1-4612-0817-4},
-}
+\bibitem[C2]{Conway2}
+John B. Conway,
+\emph{Functions of one complex variable.\ II},
+Graduate Texts in Mathematics, vol.~159,
+Springer-Verlag, New York, 1995.
+DOI \href{https://doi.org/10.1007/978-1-4612-0817-4}{10.1007/978-1-4612-0817-4}.
+\href{https://mathscinet.ams.org/mathscinet-getitem?mr=1344449}{MR1344449}
 
-\bib{ra:book}{misc}{
-   author={Lebl, Ji\v{r}\'i},
-   title={Basic analysis I\@: Introduction to real analysis, Volume I},
-   note={\url{https://www.jirka.org/ra/}}
-}
+\bibitem[L1]{ra:book}
+Ji\v{r}\'i Lebl,
+\emph{Basic analysis I\@: Introduction to real analysis, Volume I},
+\url{https://www.jirka.org/ra/}.
 
-\bib{ra:book2}{misc}{
-   author={Lebl, Ji\v{r}\'i},
-   title={Basic analysis II\@: Introduction to real analysis, Volume II},
-   note={\url{https://www.jirka.org/ra/}}
-}
+\bibitem[L2]{ra:book2}
+Ji\v{r}\'i Lebl,
+\emph{Basic analysis II\@: Introduction to real analysis, Volume II},
+\url{https://www.jirka.org/ra/}.
 
-\bib{scv:book}{misc}{
-   author={Lebl, Ji\v{r}\'i},
-   title={Tasty bits of several complex variables},
-   note={\url{https://www.jirka.org/scv/} or \url{https://jirilebl.github.io/scv/}}
-}
+\bibitem[L3]{scv:book}
+Ji\v{r}\'i Lebl,
+\emph{Tasty bits of several complex variables},
+\url{https://www.jirka.org/scv/} or \url{https://jirilebl.github.io/scv/}.
 
-\bib{Rudin:principles}{book}{
-   author={Rudin, Walter},
-   title={Principles of mathematical analysis},
-   edition={3},
-   note={International Series in Pure and Applied Mathematics},
-   publisher={McGraw-Hill Book Co., New York-Auckland-D\"usseldorf},
-   date={1976},
-   pages={x+342},
-   review={\MR{0385023}},
-}
+\bibitem[R1]{Rudin:principles}
+Walter Rudin,
+\emph{Principles of mathematical analysis}, 3rd ed.,
+International Series in Pure and Applied Mathematics,
+McGraw-Hill Book Co., New York-Auckland-D\"usseldorf, 1976.
+\href{https://mathscinet.ams.org/mathscinet-getitem?mr=0385023}{MR0385023}
 
-\bib{Rudin}{book}{
-   author={Rudin, Walter},
-   title={Real and complex analysis},
-   edition={3},
-   publisher={McGraw-Hill Book Co., New York},
-   date={1987},
-   pages={xiv+416},
-   isbn={0-07-054234-1},
-   review={\MR{924157}},
-}
+\bibitem[R2]{Rudin}
+Walter Rudin,
+\emph{Real and complex analysis}, 3rd ed.,
+McGraw-Hill Book Co., New York, 1987.
+\href{https://mathscinet.ams.org/mathscinet-getitem?mr=924157}{MR924157}
 
-\bib{Ullrich}{book}{
-   author={Ullrich, David C.},
-   title={Complex made simple},
-   series={Graduate Studies in Mathematics},
-   volume={97},
-   publisher={American Mathematical Society, Providence, RI},
-   date={2008},
-   pages={xii+489},
-   isbn={978-0-8218-4479-3},
-   review={\MR{2450873}},
-   doi={10.1090/gsm/097},
-}
+\bibitem[U]{Ullrich}
+David C. Ullrich,
+\emph{Complex made simple},
+Graduate Studies in Mathematics, vol.~97,
+American Mathematical Society, Providence, RI, 2008.
+DOI \href{https://doi.org/10.1090/gsm/097}{10.1090/gsm/097}.
+\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2450873}{MR2450873}
 
-\end{biblist}
-\end{bibchapter}
+\end{thebibliography}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
