@@ -121,17 +121,17 @@
 
 \iflatexml
   \titleformat{\chapter}[hang]{\Huge\bfseries\filleft}%
-  {\thechapter\textit{i}\hspace*{10pt}{\textcolor{gray75}{\textbackslash\textbackslash}}}%
+  {\thechapter\textmd{\textit{i}}\hspace*{10pt}{\textcolor{gray}{\textbackslash\textbackslash}}}%
   {10pt}%
   {}
 
   \titleformat{\section}[hang]{\Large\bfseries}%
-  {\thesection\textit{i}\hspace*{10pt}{\textcolor{gray75}{\textbackslash}}}%
+  {\thesection\textmd{\textit{i}}\hspace*{10pt}{\textcolor{gray}{\textbackslash}}}%
   {10pt}%
   {}%
 
   \titleformat{\subsection}[hang]{\large\bfseries}%
-  {\thesubsection\textit{i}\hspace*{10pt}{\textcolor{gray75}{\textbullet}}}%
+  {\thesubsection\textmd{\textit{i}}\hspace*{10pt}{\textcolor{gray}{\textbullet}}}%
   {10pt}%
   {}%
 \else
@@ -394,7 +394,7 @@
     \end{enumerate}
 }
 \iflatexml
-  \newenvironment{expartshor}{%
+  \newenvironment{expartshor}[1]{%
     \leavevmode\begin{enumerate}[a),noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt]
   }{%
     \end{enumerate}
@@ -478,40 +478,53 @@
 \ifpdf
   \pdfbookmark{Title Page}{title}
 \fi
-\newlength{\centeroffset}
-\setlength{\centeroffset}{-0.5\oddsidemargin}
-\addtolength{\centeroffset}{0.5\evensidemargin}
-%\addtolength{\textwidth}{-\centeroffset}
-\thispagestyle{empty}
-\vspace*{\stretch{1}}
-\noindent\hspace*{\centeroffset}\makebox[0pt][l]{\begin{minipage}{\textwidth}
-\begin{flushright}
-{\Huge\bfseries \sffamily Guide to Cultivating Complex Analysis}
-\iflatexml
-\noindent\rule{\textwidth}{5pt}\\[2.5ex]
-\else
-\noindent\rule[-1ex]{\textwidth}{5pt}\\[2.5ex]
-\fi
-\hfill\emph{\Large \sffamily Working the Complex Field}
-\end{flushright}
-\end{minipage}}
 
-\vspace{\stretch{1}}
-\noindent\hspace*{\centeroffset}\makebox[0pt][l]{\begin{minipage}{\textwidth}
-\begin{flushright}
-{\bfseries 
-%by
-Ji{\v r}\'i Lebl\\[3ex]} 
-\today
-\\
-(version 1.10)
-\end{flushright}
-\end{minipage}}
+\iflatexml
+  \begin{flushright}
+  {\Huge\bfseries \sffamily Guide to Cultivating Complex Analysis}
+  \noindent\rule{\textwidth}{5pt}\\[2.5ex]
+  \hfill\emph{\Large \sffamily Working the Complex Field}
+  
+  \vspace{\stretch{1}}
+  {\bfseries 
+  %by
+  Ji{\v r}\'i Lebl\\[3ex]} 
+  \today
+  \\
+  (version 1.10)
+  \end{flushright}
+\else
+  \newlength{\centeroffset}
+  \setlength{\centeroffset}{-0.5\oddsidemargin}
+  \addtolength{\centeroffset}{0.5\evensidemargin}
+  %\addtolength{\textwidth}{-\centeroffset}
+  \thispagestyle{empty}
+  \vspace*{\stretch{1}}
+  \noindent\hspace*{\centeroffset}\makebox[0pt][l]{\begin{minipage}{\textwidth}
+  \begin{flushright}
+  {\Huge\bfseries \sffamily Guide to Cultivating Complex Analysis}
+  \noindent\rule[-1ex]{\textwidth}{5pt}\\[2.5ex]
+  \hfill\emph{\Large \sffamily Working the Complex Field}
+  \end{flushright}
+  \end{minipage}}
+  
+  \vspace{\stretch{1}}
+  \noindent\hspace*{\centeroffset}\makebox[0pt][l]{\begin{minipage}{\textwidth}
+  \begin{flushright}
+  {\bfseries 
+  %by
+  Ji{\v r}\'i Lebl\\[3ex]} 
+  \today
+  \\
+  (version 1.10)
+  \end{flushright}
+  \end{minipage}}
+
+\fi
 
 %\addtolength{\textwidth}{\centeroffset}
 \vspace{\stretch{2}}
-
-
+  
 \pagebreak
 
 \vspace*{\fill}
