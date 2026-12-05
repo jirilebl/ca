@@ -24,6 +24,7 @@
 \usepackage{microtype}
 \usepackage{cancel}
 \usepackage{faktor}
+\usepackage[shortalphabetic,msc-links]{amsrefs}
 
 \iflatexml
   \DeclareGraphicsExtensions{.svg,.pdf}
@@ -55,10 +56,7 @@
 \usetikzlibrary{cd}
 
 \iflatexml
-  \newcommand{\glsadd}[2][]{}
-  \newcommand{\loadglsentries}[2][]{}
-  \newcommand{\makeglossaries}{}
-  \newcommand{\printglossary}[1][]{}
+  \usepackage[toc,nopostdot,sort=use]{glossaries}
 \else
   \usepackage[toc,nopostdot,sort=use,automake]{glossaries}
 \fi
@@ -96,7 +94,8 @@
 
 
 \iflatexml
- %no imakeidx for latexml
+  %use makeidx for latexml
+  \usepackage{makeidx}
 \else
   \usepackage{imakeidx}
 \fi
@@ -124,7 +123,7 @@
 \definecolor{gray75}{gray}{0.75}
 
 \iflatexml
-  \titleformat{\chapter}[hang]{\Huge\bfseries\filleft}%
+  \titleformat{\chapter}[hang]{\LARGE\bfseries\filleft}%
   {\thechapter\textmd{\textit{i}}\hspace*{10pt}{\textcolor{gray}{\textbackslash\textbackslash}}}%
   {10pt}%
   {}
@@ -495,9 +494,9 @@
 
 \iflatexml
   \begin{flushright}
-  {\Huge\bfseries \sffamily Guide to Cultivating Complex Analysis}
+  {\LARGE\bfseries \sffamily Guide to Cultivating Complex Analysis}
   \noindent\rule{\textwidth}{5pt}\\[2.5ex]
-  \hfill\emph{\Large \sffamily Working the Complex Field}
+  \hfill\emph{\large \sffamily Working the Complex Field}
   
   \vspace{\stretch{1}}
   {\bfseries 
@@ -716,8 +715,8 @@ can just start in \Chapterref{ch:complexplane}.  Very basic undergraduate
 linear and abstract algebra is also useful.
 
 The analysis prerequisites can be mostly found in
-\cite{ra:book,ra:book2,Rudin:principles}.  Further recommended
-reading on complex analysis is \cite{Boas,Conway1,Conway2,Rudin,Ullrich}.
+\cites{ra:book,ra:book2,Rudin:principles}.  Further recommended
+reading on complex analysis is \cites{Boas,Conway1,Conway2,Rudin,Ullrich}.
 See the aptly named
 \hyperref[ch:furtherreading]{Further Reading} chapter.
 
@@ -24602,97 +24601,125 @@ Y .
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+%Here we list useful books for extra reading.
 
-%FIXME
 %\cleardoublepage  
 \clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Further Reading}
+\markboth{FURTHER READING}{FURTHER READING}
+\begin{bibchapter}[Further Reading] \label{ch:furtherreading}
 
 %Here we list useful books for extra reading.
 
-\renewcommand{\bibname}{Further Reading}
-\begin{thebibliography}{W9}
-\label{ch:furtherreading}
-\addcontentsline{toc}{chapter}{Further Reading}
-\markboth{FURTHER READING}{FURTHER READING}
-\normalsize
+\begin{biblist}[\normalsize]
 
-\bibitem[B]{Boas}
-Ralph P. Boas,
-\emph{Invitation to complex analysis}, 2nd ed.,
-MAA Textbooks,
-Mathematical Association of America, Washington, DC, 2010.
-Revised by Harold P.\ Boas.
-\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2674618}{MR2674618}
+\bib{Boas}{book}{
+   author={Boas, Ralph P.},
+   title={Invitation to complex analysis},
+   series={MAA Textbooks},
+   edition={2},
+   note={Revised by Harold P.\ Boas},
+   publisher={Mathematical Association of America, Washington, DC},
+   date={2010},
+   pages={xiv+327},
+   isbn={978-0-88385-764-9},
+   review={\MR{2674618}},
+}
 
-\bibitem[C1]{Conway1}
-John B. Conway,
-\emph{Functions of one complex variable}, 2nd ed.,
-Graduate Texts in Mathematics, vol.~11,
-Springer-Verlag, New York-Berlin, 1978.
-\href{https://mathscinet.ams.org/mathscinet-getitem?mr=503901}{MR503901}
+\bib{Conway1}{book}{
+   author={Conway, John B.},
+   title={Functions of one complex variable},
+   series={Graduate Texts in Mathematics},
+   volume={11},
+   edition={2},
+   publisher={Springer-Verlag, New York-Berlin},
+   date={1978},
+   pages={xiii+317},
+   isbn={0-387-90328-3},
+   review={\MR{503901}},
+}
 
-\bibitem[C2]{Conway2}
-John B. Conway,
-\emph{Functions of one complex variable.\ II},
-Graduate Texts in Mathematics, vol.~159,
-Springer-Verlag, New York, 1995.
-DOI \href{https://doi.org/10.1007/978-1-4612-0817-4}{10.1007/978-1-4612-0817-4}.
-\href{https://mathscinet.ams.org/mathscinet-getitem?mr=1344449}{MR1344449}
+\bib{Conway2}{book}{
+   author={Conway, John B.},
+   title={Functions of one complex variable. II},
+   series={Graduate Texts in Mathematics},
+   volume={159},
+   publisher={Springer-Verlag, New York},
+   date={1995},
+   pages={xvi+394},
+   isbn={0-387-94460-5},
+   review={\MR{1344449}},
+   doi={10.1007/978-1-4612-0817-4},
+}
 
-\bibitem[L1]{ra:book}
-Ji\v{r}\'i Lebl,
-\emph{Basic analysis I\@: Introduction to real analysis, Volume I},
-\url{https://www.jirka.org/ra/}.
+\bib{ra:book}{misc}{
+   author={Lebl, Ji\v{r}\'i},
+   title={Basic analysis I\@: Introduction to real analysis, Volume I},
+   note={\url{https://www.jirka.org/ra/}}
+}
 
-\bibitem[L2]{ra:book2}
-Ji\v{r}\'i Lebl,
-\emph{Basic analysis II\@: Introduction to real analysis, Volume II},
-\url{https://www.jirka.org/ra/}.
+\bib{ra:book2}{misc}{
+   author={Lebl, Ji\v{r}\'i},
+   title={Basic analysis II\@: Introduction to real analysis, Volume II},
+   note={\url{https://www.jirka.org/ra/}}
+}
 
-\bibitem[L3]{scv:book}
-Ji\v{r}\'i Lebl,
-\emph{Tasty bits of several complex variables},
-\url{https://www.jirka.org/scv/} or \url{https://jirilebl.github.io/scv/}.
+\bib{scv:book}{misc}{
+   author={Lebl, Ji\v{r}\'i},
+   title={Tasty bits of several complex variables},
+   note={\url{https://www.jirka.org/scv/} or \url{https://jirilebl.github.io/scv/}}
+}
 
-\bibitem[R1]{Rudin:principles}
-Walter Rudin,
-\emph{Principles of mathematical analysis}, 3rd ed.,
-International Series in Pure and Applied Mathematics,
-McGraw-Hill Book Co., New York-Auckland-D\"usseldorf, 1976.
-\href{https://mathscinet.ams.org/mathscinet-getitem?mr=0385023}{MR0385023}
+\bib{Rudin:principles}{book}{
+   author={Rudin, Walter},
+   title={Principles of mathematical analysis},
+   edition={3},
+   note={International Series in Pure and Applied Mathematics},
+   publisher={McGraw-Hill Book Co., New York-Auckland-D\"usseldorf},
+   date={1976},
+   pages={x+342},
+   review={\MR{0385023}},
+}
 
-\bibitem[R2]{Rudin}
-Walter Rudin,
-\emph{Real and complex analysis}, 3rd ed.,
-McGraw-Hill Book Co., New York, 1987.
-\href{https://mathscinet.ams.org/mathscinet-getitem?mr=924157}{MR924157}
+\bib{Rudin}{book}{
+   author={Rudin, Walter},
+   title={Real and complex analysis},
+   edition={3},
+   publisher={McGraw-Hill Book Co., New York},
+   date={1987},
+   pages={xiv+416},
+   isbn={0-07-054234-1},
+   review={\MR{924157}},
+}
 
-\bibitem[U]{Ullrich}
-David C. Ullrich,
-\emph{Complex made simple},
-Graduate Studies in Mathematics, vol.~97,
-American Mathematical Society, Providence, RI, 2008.
-DOI \href{https://doi.org/10.1090/gsm/097}{10.1090/gsm/097}.
-\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2450873}{MR2450873}
+\bib{Ullrich}{book}{
+   author={Ullrich, David C.},
+   title={Complex made simple},
+   series={Graduate Studies in Mathematics},
+   volume={97},
+   publisher={American Mathematical Society, Providence, RI},
+   date={2008},
+   pages={xii+489},
+   isbn={978-0-8218-4479-3},
+   review={\MR{2450873}},
+   doi={10.1090/gsm/097},
+}
 
-\end{thebibliography}
+\end{biblist}
+\end{bibchapter}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\iflatexml
-  %no index?
-
-\else
-  %\cleardoublepage  
-  \clearpage  
-  \phantomsection
-  \addcontentsline{toc}{chapter}{\indexname}  
-  \microtypesetup{protrusion=false}
-  \printindex
-  \microtypesetup{protrusion=true}
-\fi
+%\cleardoublepage  
+\clearpage  
+\phantomsection
+\addcontentsline{toc}{chapter}{\indexname}  
+\microtypesetup{protrusion=false}
+\printindex
+\microtypesetup{protrusion=true}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -24705,7 +24732,7 @@ DOI \href{https://doi.org/10.1090/gsm/097}{10.1090/gsm/097}.
 % that glossaries sets up
 %
 \iflatexml
- %nothing, no glossary
+  \printglossary[title=List of Notation] 
 
 \else
   \begingroup

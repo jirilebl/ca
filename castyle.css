@@ -904,3 +904,8 @@ cite                 { font-style: normal; }
 }
 
 
+/* Add horizontal space between adjacent footer/nav links */
+.ltx_page_footer a + a,
+.ltx_page_nav a + a {
+  margin-left: 1em;
+}
