@@ -910,26 +910,3 @@ cite                 { font-style: normal; }
   margin-left: 1em;
 }
 
-/* Title page: latexml's own title block, styled like the PDF title page */
-.ltx_document > .ltx_title_document {
-  font-family: sans-serif;
-  font-weight: bold;
-  font-size: 200%;
-  text-align: right;
-  margin: 1em 0 0 0;
-  padding-bottom: 0.3em;
-  border-bottom: 5pt solid black;
-}
-.ltx_document > .ltx_subtitle {
-  font-family: sans-serif;
-  font-style: oblique;
-  font-size: 130%;
-  text-align: right;
-  margin: 0.6em 0 0 0;
-  padding: 0;
-}
-.ltx_document > .ltx_authors {
-  font-weight: bold;
-  text-align: right;
-  margin: 2em 0 0.5em 0;
-}

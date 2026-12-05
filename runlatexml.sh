@@ -6,4 +6,5 @@ latexml_oxide ca.tex --splitat=chapter --destination=html/index.html \
   --nodefaultresources \
   --css=castyle.css \
   --css=ltx-book.css \
+  --css=cacustom.css \
   --timeout=600
