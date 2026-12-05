@@ -123,7 +123,7 @@
 \definecolor{gray75}{gray}{0.75}
 
 \iflatexml
-  \titleformat{\chapter}[hang]{\LARGE\bfseries\filleft}%
+  \titleformat{\chapter}[hang]{\huge\bfseries\filleft}%
   {\thechapter\textmd{\textit{i}}\hspace*{10pt}{\textcolor{gray}{\textbackslash\textbackslash}}}%
   {10pt}%
   {}
@@ -335,6 +335,13 @@
 
 \title{Guide to Cultivating Complex Analysis}
 
+\iflatexml
+  % Subtitle for latexml's own title block (styled in castyle.css)
+  \makeatletter
+  \@add@frontmatter{ltx:subtitle}{Working the Complex Field}
+  \makeatother
+\fi
+
 % Don't include subsections
 \setcounter{tocdepth}{1}
 
@@ -493,15 +500,8 @@
 \fi
 
 \iflatexml
+  % latexml prints title, subtitle, and author itself (see castyle.css)
   \begin{flushright}
-  {\LARGE\bfseries \sffamily Guide to Cultivating Complex Analysis}
-  \noindent\rule{\textwidth}{5pt}\\[2.5ex]
-  \hfill\emph{\large \sffamily Working the Complex Field}
-  
-  \vspace{\stretch{1}}
-  {\bfseries 
-  %by
-  Ji{\v r}\'i Lebl\\[3ex]} 
   \today
   \\
   (version 1.10)
