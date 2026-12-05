@@ -23,6 +23,7 @@
 \usepackage{nicefrac}
 \usepackage{microtype}
 \usepackage{cancel}
+\usepackage{faktor}
 
 \iflatexml
   \DeclareGraphicsExtensions{.svg,.pdf}
@@ -32,15 +33,15 @@
 
 \iflatexml
 
-  \newcommand{\faktor}[2]{{#1}/{#2}}
-
   \newcommand{\widebar}[1]{\overline{#1}}
 
 \else
 
+  \providecommand{\lxFcn}[1]{#1}
+  \providecommand{\lxID}[1]{#1}
+
   \usepackage{framed}
   \usepackage{vogtwidebar}
-  \usepackage{faktor}
   \usepackage{tabto}
   \usepackage{cellspace}
 
@@ -118,21 +119,38 @@
 
 \definecolor{gray75}{gray}{0.75}
 
-\titleformat{\chapter}[hang]{\Huge\bfseries\filleft}%
-{\thechapter$i$\hspace*{10pt}{\textcolor{gray75}{$\backslash\!\!\backslash$}}}%
-{10pt}%
-{}
-[\vspace{-1ex}\rule{0.5\textwidth}{0.5pt}\rule{0.5\textwidth}{1pt}]
+\iflatexml
+  \titleformat{\chapter}[hang]{\Huge\bfseries\filleft}%
+  {\thechapter\textit{i}\hspace*{10pt}{\textcolor{gray75}{\textbackslash\textbackslash}}}%
+  {10pt}%
+  {}
 
-\titleformat{\section}[hang]{\Large\bfseries}%
-{\thesection$i$\hspace*{10pt}{\textcolor{gray75}{$\backslash$}}}%
-{10pt}%
-{}%
+  \titleformat{\section}[hang]{\Large\bfseries}%
+  {\thesection\textit{i}\hspace*{10pt}{\textcolor{gray75}{\textbackslash}}}%
+  {10pt}%
+  {}%
 
-\titleformat{\subsection}[hang]{\large\bfseries}%
-{\thesubsection$i$\hspace*{10pt}{\textcolor{gray75}{$\cdot$}}}%
-{10pt}%
-{}%
+  \titleformat{\subsection}[hang]{\large\bfseries}%
+  {\thesubsection\textit{i}\hspace*{10pt}{\textcolor{gray75}{\textbullet}}}%
+  {10pt}%
+  {}%
+\else
+  \titleformat{\chapter}[hang]{\Huge\bfseries\filleft}%
+  {\thechapter$i$\hspace*{10pt}{\textcolor{gray75}{$\backslash\!\!\backslash$}}}%
+  {10pt}%
+  {}%
+  [\vspace{-1ex}\rule{0.5\textwidth}{0.5pt}\rule{0.5\textwidth}{1pt}]
+
+  \titleformat{\section}[hang]{\Large\bfseries}%
+  {\thesection$i$\hspace*{10pt}{\textcolor{gray75}{$\backslash$}}}%
+  {10pt}%
+  {}%
+
+  \titleformat{\subsection}[hang]{\large\bfseries}%
+  {\thesubsection$i$\hspace*{10pt}{\textcolor{gray75}{$\cdot$}}}%
+  {10pt}%
+  {}%
+\fi
 
 \assignpagestyle{\chapter}{empty}
 
@@ -1382,7 +1400,7 @@ If $z = r e^{i\theta}$ and $w = s e^{i \psi}$, then
 \begin{equation*}
 zw =
 r e^{i \theta} s e^{i \psi} = 
-rs e^{i (\theta+ \psi)},
+rs e^{{i}(\theta+ \psi)},
 \qquad
 \frac{1}{z} =
 \frac{1}{r e^{i \theta}} =
@@ -1930,7 +1948,7 @@ is equal to
 \end{equation*}
 where the second equality follows by definition of $\sim$.
 When $z = \nicefrac{-d}{c}$, then $cz+d = 0$, and
-$\Psi\circ f(z) = \Psi(\infty) = [1 \mathrel{:} 0] = [az+b \mathrel{:} cz+d]$ as well.
+$\Psi \circ f(z) = \Psi(\infty) = [1 \mathrel{:} 0] = [az+b \mathrel{:} cz+d]$ as well.
 
 Let us consider $\Psi \circ f \circ \Psi^{-1}$.
 If $w \neq 0$, then $[z \mathrel{:} w] = [ \nicefrac{z}{w} \mathrel{:} 1 ]$.  So
@@ -3358,7 +3376,7 @@ computed using
 \begin{equation*}
 \frac{z\bar{w}}{\sabs{z}\sabs{w}}
 =
-e^{i(\theta-\psi)} .
+e^{{i}(\theta-\psi)} .
 \end{equation*}
 Similarly, the angle between 
 $\xi z$ and $\xi w$ can be computed using
@@ -3367,7 +3385,7 @@ $\xi z$ and $\xi w$ can be computed using
 =
 \frac{\sabs{\xi}^2 z\overline{w}}{\sabs{\xi}^2 \sabs{z}\sabs{w}} 
 =
-\frac{z\overline{w}}{\sabs{z}\sabs{w}} = e^{i(\theta-\psi)}.
+\frac{z\overline{w}}{\sabs{z}\sabs{w}} = e^{{i}(\theta-\psi)}.
 \end{equation*}
 The (signed) angle is the same, so $z \mapsto \xi z$ preserves
 orientation and angles.
@@ -4383,10 +4401,10 @@ The path $\gamma \colon [0,4] \to \C$, given by
 \begin{equation*}
 \gamma(t) =
 \begin{cases}
-t          & \text{if } t \in [0,1],\\
-1 + i(t-1) & \text{if } t \in (1,2],\\
-3-t + i    & \text{if } t \in (2,3],\\
-i(4-t)     & \text{if } t \in (3,4],
+t            & \text{if } t \in [0,1],\\
+1 + {i}(t-1) & \text{if } t \in (1,2],\\
+3-t + i      & \text{if } t \in (2,3],\\
+{i}(4-t)     & \text{if } t \in (3,4],
 \end{cases}
 \end{equation*}
 is a piecewise-$C^1$ simple closed path traversing the sides of the unit square.
@@ -4466,7 +4484,7 @@ e^{int} i r e^{it} \, dt
 =
 i r^{n+1}
 \int_0^{2\pi}
-e^{i(n+1)t} \, dt .
+e^{{i}(n+1)t} \, dt .
 \end{equation*}
 The result follows as the integral on the right-hand side is zero
 (exercise below), unless $n+1 = 0$,
@@ -4641,7 +4659,7 @@ Hint: Make the derivative zero at the \myquote{corners.}
 Consider infinitely many nested circles all touching at one point
 and let that point be the origin: Suppose $r_n$ is the radius of the
 $n$\textsuperscript{th}
-circle and the $n$\textsuperscript{th} circle is given by $r_n e^{i(-1)^n\theta} - r_n$, for $0 \leq
+circle and the $n$\textsuperscript{th} circle is given by $r_n e^{{i}(-1)^n\theta} - r_n$, for $0 \leq
 \theta \leq 2\pi$ (they are traversed in alternating directions),
 and $r_n \to 0$.
 If $\sum r_n < \infty$, prove that you can find a
@@ -12843,13 +12861,13 @@ pointwise, show that it converges uniformly.
 \end{exercise}
 
 \begin{exercise}
-Define $f_n \colon [0,1] \to \C$ by $f_n(t) = e^{i(2\pi t + n)}$.
+Define $f_n \colon [0,1] \to \C$ by $f_n(t) = e^{{i}(2\pi t + n)}$.
 \begin{exparts}
 \item
 Prove that $\{ f_n \}$ is a uniformly equicontinuous,
 uniformly bounded sequence.
 \item
-Let $\delta \in \R$ be given, and define $g(t) = e^{i(2\pi t + \delta)}$.
+Let $\delta \in \R$ be given, and define $g(t) = e^{{i}(2\pi t + \delta)}$.
 Prove that there exists 
 a subsequence of $\{ f_n \}$ converging uniformly to $g$.
 \end{exparts}
@@ -14467,7 +14485,7 @@ P_r(\theta-t)
 \frac{1}{2\pi}
 \Re
 \left(
-\frac{1+re^{i(\theta-t)}}{1-re^{i(\theta-t)}}
+\frac{1+re^{{i}(\theta-t)}}{1-re^{{i}(\theta-t)}}
 \right) 
 =
 \frac{1}{2\pi}
@@ -14503,12 +14521,12 @@ Pf(re^{i\theta})
 =
 \int_{-\pi}^\pi f(e^{it}) P_r(\theta-t) \, dt
 =
-\int_{-\pi}^\pi f\bigl(e^{i(\theta-t)}\bigr) P_r(t) \, dt .
+\int_{-\pi}^\pi f\bigl(e^{{i}(\theta-t)}\bigr) P_r(t) \, dt .
 \end{equation*}
 Let $M > 0$ be an upper bound of
 $\sabs{f}$ on $\partial \D$.  Suppose $\epsilon > 0$ is given.
 As $f$ is uniformly continuous on $\partial \D$, consider $\delta > 0$
-small enough so that $\babs{f(e^{i(\theta-t)})-f(e^{i\theta})} <
+small enough so that $\babs{f(e^{{i}(\theta-t)})-f(e^{i\theta})} <
 \nicefrac{\epsilon}{2}$ whenever $\sabs{t} < \delta$.
 \propref{prop:Poissonprops} says there exists
 a $\delta' > 0$ such that if  
@@ -14532,7 +14550,7 @@ Pf(r e^{i\theta} ) - f(e^{i\theta})
 }
 & =
 \abs{
-\int_{-\pi}^{\pi} \bigl( f(e^{i(\theta-t)})-f(e^{i\theta}) \bigr) P_r(t) \, dt
+\int_{-\pi}^{\pi} \bigl( f(e^{{i}(\theta-t)})-f(e^{i\theta}) \bigr) P_r(t) \, dt
 }
 \\
 & \leq 
@@ -14554,10 +14572,10 @@ First,
 \begin{equation*}
 \begin{split}
 \abs{
-\int_{-\pi}^{-\delta} \bigl( f(e^{i(\theta-t)})-f(e^{i\theta}) \bigr) P_r(t) \, dt
+\int_{-\pi}^{-\delta} \bigl( f(e^{{i}(\theta-t)})-f(e^{i\theta}) \bigr) P_r(t) \, dt
 }
 & \leq
-\int_{-\pi}^{-\delta} \abs{ f(e^{i(\theta-t)})-f(e^{i\theta}) }
+\int_{-\pi}^{-\delta} \abs{ f(e^{{i}(\theta-t)})-f(e^{i\theta}) }
 P_r(t) \, dt
 \\
 & \leq (\pi-\delta) 2M \frac{\epsilon}{8M\pi} < \frac{\epsilon}{4} .
@@ -14568,10 +14586,10 @@ Next, the middle integral:
 \begin{equation*}
 \begin{split}
 \abs{
-\int_{-\delta}^{\delta} \bigl( f(e^{i(\theta-t)})-f(e^{i\theta}) \bigr) P_r(t) \, dt
+\int_{-\delta}^{\delta} \bigl( f(e^{{i}(\theta-t)})-f(e^{i\theta}) \bigr) P_r(t) \, dt
 }
 & \leq
-\int_{-\delta}^{\delta} \abs{f(e^{i(\theta-t)})-f(e^{i\theta})}
+\int_{-\delta}^{\delta} \abs{f(e^{{i}(\theta-t)})-f(e^{i\theta})}
 P_r(t) \, dt
 \\
 & \leq
