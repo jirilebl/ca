@@ -36,3 +36,7 @@ figure.ltx_figure > .ltx_caption { margin-top: 8pt; }
  * tag (ltx_tag_note) in the footnote box, so the number shows twice.
  * Keep the mark, hide the tag. */
 .ltx_note_content > .ltx_tag_note { display: none; }
+
+/* exbox: latexml's leftbar sets a 3pt bar inline; match the 1pt bar of the
+ * PDF (needs !important to beat the inline style) */
+.ltx_framed_left { border-left-width: 1pt !important; }

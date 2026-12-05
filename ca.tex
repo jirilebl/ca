@@ -25,6 +25,7 @@
 \usepackage{cancel}
 \usepackage{faktor}
 \usepackage[shortalphabetic,msc-links]{amsrefs}
+\usepackage{framed}
 
 \iflatexml
   \DeclareGraphicsExtensions{.svg,.pdf}
@@ -33,23 +34,16 @@
 \fi
 
 \iflatexml
-
   \newcommand{\widebar}[1]{\overline{#1}}
-
   \newcommand{\mystar}{⋆}
-
 \else
-
   \newcommand{\mystar}{$\star$}
-
   \providecommand{\lxFcn}[1]{#1}
   \providecommand{\lxID}[1]{#1}
 
-  \usepackage{framed}
   \usepackage{vogtwidebar}
   \usepackage{tabto}
   \usepackage{cellspace}
-
 \fi
 
 \usepackage{tikz}
@@ -378,11 +372,12 @@
 %\newcommand{\optneededexmark}{$\lozenge$}
 
 \iflatexml
-  %no framed for latexml
+  % latexml ignores a custom \MakeFramed, but knows framed's leftbar
+  % (bar width is set to 1pt in cacustom.css)
   \newenvironment{exbox}{%
-    %nothing?
+    \begin{leftbar}%
   }{%
-    %nothing?
+    \end{leftbar}%
   }
 \else
   \newenvironment{exbox}{%
@@ -1504,18 +1499,18 @@ on what \myquote{principal branch} means.
 Some mathematicians sacrifice the
 positive real axis and let $\theta$ be in the range $[0,2\pi)$.
 
-\begin{myfig}
-\includegraphics[alt={3D surface of the principal argument over the plane:
-a spiral ramp that jumps from minus pi to pi along the negative real axis.}]{figures/arggraph}
-\caption{Graph of the principal branch of argument.\label{fig:arggraph}}
-\end{myfig}
-
 \begin{exbox}
 \begin{exercise}
 Show that $\Arg$ as defined above is not a continuous function on 
 $\C \setminus \{ 0 \}$.
 \end{exercise}
 \end{exbox}
+
+\begin{myfig}
+\includegraphics[alt={3D surface of the principal argument over the plane:
+a spiral ramp that jumps from minus pi to pi along the negative real axis.}]{figures/arggraph}
+\caption{Graph of the principal branch of argument.\label{fig:arggraph}}
+\end{myfig}
 
 \subsection{Mapping properties of the exponential}
 
