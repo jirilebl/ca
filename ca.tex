@@ -35,7 +35,11 @@
 
   \newcommand{\widebar}[1]{\overline{#1}}
 
+  \newcommand{\mystar}{⋆}
+
 \else
+
+  \newcommand{\mystar}{$\star$}
 
   \providecommand{\lxFcn}[1]{#1}
   \providecommand{\lxID}[1]{#1}
@@ -411,11 +415,21 @@
   }
 \fi
 
-\newenvironment{myfig}{%
-\begin{figure}[h!t]
-\noindent\rule{\textwidth}{0.5pt}\vspace{12pt}\par\centering}%
-{\par\noindent\rule{\textwidth}{0.5pt}
-\end{figure}}
+\iflatexml
+  \newenvironment{myfig}{%
+  \begin{figure}[h!t]
+  \noindent
+  \hrulefill
+  \vspace*{12pt}\par\centering}%
+  {\vspace*{12pt}\par\noindent\hrulefill
+  \end{figure}}
+\else
+  \newenvironment{myfig}{%
+  \begin{figure}[h!t]
+  \noindent\rule{\textwidth}{0.5pt}\vspace{12pt}\par\centering}%
+  {\par\noindent\rule{\textwidth}{0.5pt}
+  \end{figure}}
+\fi
 
 
 % first argument is the figure name (without pdf_t) second argument is alttext
@@ -741,7 +755,8 @@ we often write \myquote{(real) differentiable} or
 \myquote{differentiable (in the real sense)} to
 make it clear when we mean real differentiability.
 
-Finally, some sections in the first seven chapters are marked with a $\star$ and those
+Finally, some sections in the first seven chapters are marked with a
+\mystar{} and those
 can be easily skipped on first reading (though it does not mean they are not
 important, just not necessary for what follows).  Skipping some may make it
 possible to cover other later topics.
@@ -2059,7 +2074,7 @@ $T_a$, $D_b$, and $I$ for $a\in \C$, $b \in \C \setminus \{ 0 \}$.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Cross ratio \texorpdfstring{$\star$}{*}}
+\section{Cross ratio \texorpdfstring{\mystar}{*}}
 
 There is a certain quantity that is preserved by LFTs, the
 \emph{\myindex{cross ratio}}:
@@ -3281,7 +3296,7 @@ $\det Df\big|_p = \babs{\frac{\partial f}{\partial z}(p)}^2 -
 \end{exercise}
 \end{exbox}
 
-\subsection{Conformality \texorpdfstring{$\star$}{*}}
+\subsection{Conformality \texorpdfstring{\mystar}{*}}
 
 The actual definition of \myquote{conformal mapping} is 
 a (real) differentiable bijective mapping $f \colon U \to V$ of open
@@ -9127,7 +9142,7 @@ of $\ann\bigl(p;\sabs{z_1-p},\sabs{z_2-p}\bigr)$.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Homotopy version of Cauchy \texorpdfstring{$\star$}{*}}
+\section{Homotopy version of Cauchy \texorpdfstring{\mystar}{*}}
 
 \subsection{Homotopy}
 
@@ -9533,7 +9548,7 @@ and only if $V$ is simply connected in the sense of homotopy.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Cauchy via Green's \texorpdfstring{$\star$}{*}}
+\section{Cauchy via Green's \texorpdfstring{\mystar}{*}}
 
 \subsection{Green's theorem in the complex plane}
 
@@ -9785,7 +9800,7 @@ dA
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Domains with piecewise-\texorpdfstring{$C^1$}{C¹} boundary \texorpdfstring{$\star$}{*}}
+\section{Domains with piecewise-\texorpdfstring{$C^1$}{C¹} boundary \texorpdfstring{\mystar}{*}}
 
 The way Green's theorem, and hence Cauchy's theorem,
 is very often given and used
@@ -9898,6 +9913,7 @@ See \figureref{fig:localjordan}.
 Again in either case,
 $\gamma \cap W$ is in the closure of both components and we could
 have made $W$ arbitrarily small.
+\end{proof}
 \begin{myfig}
 \mypdftfig{localjordan}{Two boxes W,
 each crossed by two graphs y equals f sub 1 of x
@@ -9912,7 +9928,6 @@ and the second case,
 $\Re \gamma'(t) < 0$ for $t > 0$, is on the right.
 \label{fig:localjordan}}
 \end{myfig}
-\end{proof}
 
 \begin{exbox}
 \begin{exercise}
@@ -13393,7 +13408,7 @@ onto.
 \end{exercise}
 \end{exbox}
 
-\subsection{Simply connected is simply connected \texorpdfstring{$\star$}{*}}
+\subsection{Simply connected is simply connected \texorpdfstring{\mystar}{*}}
 
 Let us finally prove that simply connected (in the sense of homology,
 \defnref{defn:simplyconnected:homology}, which we have been using all this
@@ -14647,6 +14662,7 @@ $\sabs{\theta-\theta_0} < \delta$.
 See \figureref{fig:proofofdirichlet}.
 Therefore, $Pf$ is
 continuous at $z_0$.
+\end{proof}
 \begin{myfig}
 \mypdftfig{proofofdirichlet}{Part of the unit disc near the boundary,
 with a boundary point z sub 0,
@@ -14654,7 +14670,6 @@ a nearby boundary point e to the i theta within angle delta of z sub 0,
 and an interior point z equals r e to the i theta within distance delta of it.}
 \caption{Continuity of $Pf$ at $z_0$.\label{fig:proofofdirichlet}}
 \end{myfig}
-\end{proof}
 
 We remark that in the proof we used the topology on $\overline{\D}$
 given by the polar coordinates, and we estimated the coordinates separately.
@@ -15767,7 +15782,7 @@ that $f$ is $2$-periodic: $f(z+2)=f(z)$ for all $z \in \C$.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Subharmonic functions \texorpdfstring{$\star$}{*}}
+\section{Subharmonic functions \texorpdfstring{\mystar}{*}}
 \label{sec:subharmonic}
 
 Harmonic (and holomorphic) functions are very rigid.
