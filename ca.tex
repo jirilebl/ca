@@ -36,6 +36,9 @@
 \iflatexml
   \newcommand{\widebar}[1]{\overline{#1}}
   \newcommand{\mystar}{⋆}
+
+  %ignore pagebreaks, they are only for the PDF output
+  \renewcommand{\pagebreak}[1][4]{}
 \else
   \newcommand{\mystar}{$\star$}
   \providecommand{\lxFcn}[1]{#1}
@@ -120,6 +123,11 @@
   \titleformat{\chapter}[hang]{\huge\bfseries\filleft}%
   {\thechapter\textmd{\textit{i}}\hspace*{10pt}{\textcolor{gray}{\textbackslash\textbackslash}}}%
   {10pt}%
+
+  \titleformat{\appendix}[hang]{\huge\bfseries\filleft}%
+  {\thechapter\textmd{\textit{i}}\hspace*{10pt}{\textcolor{gray}{\textbackslash\textbackslash}}}%
+  {10pt}%
+  {}
   {}
 
   \titleformat{\section}[hang]{\Large\bfseries}%
@@ -18654,7 +18662,7 @@ $F|_{U \cap \overline{\D}} = f$.
 The proof is left as an exercise: The idea is to define
 $F(z) = f(z)$ on $U \cap \overline{\D}$, and for $z \in U_{\text{out}}$, define
 \begin{equation*}
-F(z) = \frac{1}{~\overline{f(\nicefrac{1}{\bar{z}})}~} .
+F(z) = \frac{1}{\text{~~}\overline{f(\nicefrac{1}{\bar{z}})}\text{~~}} .
 \end{equation*}
 
 \begin{exbox}
