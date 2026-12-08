@@ -16,3 +16,5 @@ See https://www.jirka.org/ca/ or https://jirilebl.github.io/ca/
 * publish.sh compiles the file to pdf (probably overdoing it, but that doesn't hurt)
 * getstats.sh counts the numbers of sections, exercises, figures, etc.
 * resizepdftocrownquatro.sh resizes a pdf to Crown Quatro size (which is what a printed version uses)
+* runlatexml.sh runs latexml_oxide on the source and creates an html version in an html/ subdirectory
+* runlatexml-epub.sh runs latexml_oxide on the source and creates an epub version in an epub/ subdirectory

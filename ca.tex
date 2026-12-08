@@ -1,6 +1,6 @@
 \documentclass[12pt,openany]{book}
 
-%FIXME: for PRINT run for lulu or kdp, search for %PRINT
+% for PRINT run for lulu or kdp, search for %PRINT
 
 % We can compile with latexml, though in that case
 % the list of notations and index does not work.
@@ -99,7 +99,7 @@
 \iflatexml
   %don't use ocgx2 for latexml
 \else
-%PRINT (COMMENT OUT FOR PRINT)
+  %PRINT (COMMENT OUT FOR PRINT)
   \usepackage[ocgcolorlinks]{ocgx2} %perhaps run without for lulu/kdp
 \fi
 
@@ -432,7 +432,6 @@
   \end{figure}}
 \fi
 
-
 % first argument is the figure name (without pdf_t) second argument is alttext
 \iflatexml
   \newcommand{\mypdftfig}[2]{\includegraphics[alt={#2}]{figures/#1-pdftfig}}
@@ -528,9 +527,9 @@
   \end{flushright}
   \end{minipage}}
 
+  %\addtolength{\textwidth}{\centeroffset}
 \fi
 
-%\addtolength{\textwidth}{\centeroffset}
 \vspace{\stretch{2}}
   
 \pagebreak
