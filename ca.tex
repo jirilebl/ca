@@ -1,3 +1,11 @@
+% This doesn't currently work
+%\DocumentMetadata{
+%  lang=en-US,
+%  % don't use this yet for better compatibility
+%  %pdfstandard=ua-2,
+%  tagging=on,
+%  tagging-setup={math/alt/use}
+%}
 \documentclass[12pt,openany]{book}
 
 % for PRINT run for lulu or kdp, search for %PRINT
@@ -777,20 +785,19 @@ plan such as
 \ref{ch:runge} (Runge), and
 \ref{ch:analcont} (analytic continuation).
 \begin{equation*}
-\begin{tikzcd}[cramped, row sep=small]
-{\text{\Chdotref{ch:complexplane}}} \arrow[r] &
-{\text{\Chdotref{ch:holanal}}} \arrow[r] &
-{\text{\Chdotref{ch:cauchysimple}}} \arrow[r] &
+\begin{tikzcd}[cramped, row sep=small, ampersand replacement=\&]
+{\text{\Chdotref{ch:complexplane}}} \arrow[r] \&
+{\text{\Chdotref{ch:holanal}}} \arrow[r] \&
+{\text{\Chdotref{ch:cauchysimple}}} \arrow[r] \&
 {\text{\Chdotref{ch:log}}} \arrow[dl] \\
-& & {\text{\Chdotref{ch:counting}}} \arrow[dl] \arrow[d]
+\& \& {\text{\Chdotref{ch:counting}}} \arrow[dl] \arrow[d]
 \arrow[dr] \\
-& {\text{\Chdotref{ch:montelriemann}}} \arrow[dl] \arrow[d] &
-{\text{\Chdotref{ch:harmonic}}} &
+\& {\text{\Chdotref{ch:montelriemann}}} \arrow[dl] \arrow[d] \&
+{\text{\Chdotref{ch:harmonic}}} \&
 {\text{\Chdotref{ch:weier}}}
 \\
-{\text{\Chdotref{ch:runge}}} &
+{\text{\Chdotref{ch:runge}}} \&
 {\text{\Chdotref{ch:analcont}}}
-\\
 \end{tikzcd}
 \end{equation*}
 The only reason why \ref{ch:runge} (Runge) depends on \ref{ch:montelriemann}
@@ -2011,13 +2018,13 @@ gives the same map.}
 may
 illustrate the entire situation better:
 \begin{equation*}
-\begin{tikzcd}
-\C^2 \setminus \{ 0 \} \arrow[r,"M"] \arrow[d,"\pi"] &
+\begin{tikzcd}[ampersand replacement=\&]
+\C^2 \setminus \{ 0 \} \arrow[r,"M"] \arrow[d,"\pi"] \&
 \C^2 \setminus \{ 0 \} \arrow[d,"\pi"] \\
-\C \bP^1 \arrow[r,"\Psi \circ f \circ \Psi^{-1}"] \arrow[d,shift left,"\Psi^{-1}"] &
+\C \bP^1 \arrow[r,"\Psi \circ f \circ \Psi^{-1}"] \arrow[d,shift left,"\Psi^{-1}"] \&
 \C \bP^1 \arrow[d,shift left,"\Psi^{-1}"]
 \\
-\C_\infty \arrow[r,"f"]\arrow[u,shift left,"\Psi"] &
+\C_\infty \arrow[r,"f"]\arrow[u,shift left,"\Psi"] \&
 \C_\infty \arrow[u,shift left,"\Psi"]
 \end{tikzcd}
 \end{equation*}
@@ -8535,13 +8542,13 @@ cycle $\Gamma$ in $U$, we have
 \begin{proof}
 The logic of the proof is the following diagram:
 \begin{equation*}
-\begin{tikzcd}[cramped, row sep=small]
-& \text{\ref{thm:simplyconnected:ii}} \arrow[d, Rightarrow] \arrow[r, Rightarrow] &
+\begin{tikzcd}[cramped, row sep=small, ampersand replacement=\&]
+\& \text{\ref{thm:simplyconnected:ii}} \arrow[d, Rightarrow] \arrow[r, Rightarrow] \&
 \text{\ref{thm:simplyconnected:iii}} \arrow[d, Rightarrow] \\
-\text{\ref{thm:simplyconnected:i}} \arrow[ur, Rightarrow] & 
-\text{\ref{thm:simplyconnected:v}} \arrow[d, Rightarrow] &
+\text{\ref{thm:simplyconnected:i}} \arrow[ur, Rightarrow] \& 
+\text{\ref{thm:simplyconnected:v}} \arrow[d, Rightarrow] \&
 \text{\ref{thm:simplyconnected:iv}} \arrow[dl, Rightarrow] \\
-& \text{\ref{thm:simplyconnected:vi}} \arrow[ul, Leftrightarrow] &
+\& \text{\ref{thm:simplyconnected:vi}} \arrow[ul, Leftrightarrow] \&
 \end{tikzcd}
 \end{equation*}
 We proved
@@ -19231,9 +19238,9 @@ $g \colon W \to U$ such that $f = h \circ g$.
 
 In other words, you have the following commutative diagram:
 \begin{equation*}
-\begin{tikzcd}[column sep=small]
-& W \arrow[dl,"g"'] \arrow[dr,"f"] \\
-U \arrow[rr,"h"]                   & & V
+\begin{tikzcd}[column sep=small, ampersand replacement=\&]
+\& W \arrow[dl,"g"'] \arrow[dr,"f"] \\
+U \arrow[rr,"h"]                   \& \& V
 \end{tikzcd}
 \end{equation*}
 
@@ -19252,9 +19259,9 @@ such that $f = g \circ \varphi$.
 
 In other words, you have the following commutative diagram:
 \begin{equation*}
-\begin{tikzcd}[column sep=small]
-U_1 \arrow[rr,"\varphi"] \arrow[dr,"f"'] & & U_2 \arrow[dl,"g"] \\
-                               & V
+\begin{tikzcd}[column sep=small, ampersand replacement=\&]
+U_1 \arrow[rr,"\varphi"] \arrow[dr,"f"'] \& \& U_2 \arrow[dl,"g"] \\
+                               \& V
 \end{tikzcd}
 \end{equation*}
 
@@ -19268,9 +19275,9 @@ We might think we can compose the two and obtain a new universal covering map:
 and darnit, $2z$ is an automorphism of $\C$.  Since we're already drawing
 diagrams:
 \begin{equation*}
-\begin{tikzcd}[column sep=small]
-& \C \arrow[dl,"e^z"'] \arrow[dr,"e^{2z}"] \arrow[rr,"2z"] & & \C \arrow[dl,"e^z"] \\
-\C \setminus \{ 0 \} \arrow[rr,"z^2"'] & & \C \setminus \{ 0 \} 
+\begin{tikzcd}[column sep=small, ampersand replacement=\&]
+\& \C \arrow[dl,"e^z"'] \arrow[dr,"e^{2z}"] \arrow[rr,"2z"] \& \& \C \arrow[dl,"e^z"] \\
+\C \setminus \{ 0 \} \arrow[rr,"z^2"'] \& \& \C \setminus \{ 0 \} 
 \end{tikzcd}
 \end{equation*}
 
