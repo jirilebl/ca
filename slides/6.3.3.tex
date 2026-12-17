@@ -73,31 +73,43 @@ A $\Gamma$ around $K'$ suffices as $K \subset K'$.
 \pause
 
 Let $K_1,\ldots,K_n$ be the components of $K'$.
+
+\pause
+\medskip
+
+Each $K_j$ is closed, so $\exists$
+pairwise disjoint open $W_1,\ldots,W_n$
+so that $K_j \subset W_j \subset U$ for all $j$.
+
+\pause
+\medskip
+
+We claim that
+if we prove the lemma for each $K_j$ and the open $W_j$,
+we are done:
+
+\pause
+\medskip
+
+For all $j$, suppose $\Gamma_j$ in $W_j$ is as in the lemma
+and let
+$\Gamma = \Gamma_1 + \cdots + \Gamma_n$.
+
+\medskip
+\pause
+
+Each $\Gamma_j$ winds exactly once around every point of $K_j$
+
+and does not wind around anything outside $W_j$
+
+\pause
+\thus 
 \quad
-\pause
-$K_1$ and
-$K_2 \cup \cdots \cup K_n$ are closed.
-\pause
+$\Gamma$ winds exactly once around each point of $K'$,
 
-\medskip
-If we prove the lemma for $K_1$ and
-$U \setminus ( K_2 \cup \cdots \cup K_n )$ to find a cycle
-$\Gamma_1$, then we are done:
+$\Gamma$ is homologous to zero in $U$,
 
-\pause
-\medskip
-Repeat the procedure
-for each $K_j$ to find $\Gamma_j$ and let $\Gamma = \Gamma_1 + \cdots +
-\Gamma_n$.
-
-\medskip
-\pause
-$n(\Gamma_j;z) = 1$ for all $z \in K_j$
-\pause
-and
-$n(\Gamma_j;z) = 0$ for all $z \in K_\ell$ if $\ell \not= j$.
-\pause
-So $\Gamma$ works.
+the winding number around any point not in $\Gamma$ is either $1$ or $0$.
 
 \medskip
 \pause
@@ -345,10 +357,9 @@ In other words, $\Gamma$ is not homologous to zero in $U$. \qed
 
 \begin{frame}
 \textbf{Exercise:}
-Suppose $\{ f_n \}$ is a sequence of holomorphic functions on an open set
+Suppose $\{ f_n \}$ is a sequence of holomorphic functions on a domain
 $U \subset \C$ that converges uniformly on compact subsets to
-a nonconstant
-$f \colon U \to \C$.  Let $K \subset U$ be a compact set.  Prove that
+$f \colon U \to \C$, $f \not\equiv 0$.  Let $K \subset U$ be a compact set.  Prove that
 for every open neighborhood $V$ of $K$ in $U$ (so $K \subset V \subset U$) there exists
 a smaller open neighborhood $W$ (so $K \subset W \subset V$) and an $N \in \N$
 such that $f$ and $f_n$ have the same number of zeros in $W$ for all

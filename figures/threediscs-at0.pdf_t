@@ -1,0 +1,14 @@
+\begin{picture}(0,0)%
+\includegraphics{threediscs-at0.pdf}%
+\end{picture}%
+\setlength{\unitlength}{3947sp}%
+\begin{picture}(1696,1694)(-7,-848)
+\put(1124, 84){\makebox(0,0)[lb]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}$r$}%
+}}}
+\put(1001,292){\makebox(0,0)[rb]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}$s$}%
+}}}
+\put(1160,-394){\makebox(0,0)[rb]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}$R$}%
+}}}
+\put(802,-99){\makebox(0,0)[rb]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}$0$}%
+}}}
+\end{picture}%

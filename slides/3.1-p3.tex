@@ -130,7 +130,7 @@ we could replace them with a single path.
 \medskip
 \pause
 
-Given two points $z,w \in \C$, the \emph{segment} $[z,w]$ is the path
+Given two distinct points $z,w \in \C$, the \emph{segment} $[z,w]$ is the path
 $\gamma \colon [0,1] \to \C$ given by $\gamma(t) = (1-t)z + tw$.
 \pause
 (In chain arithmetic, $-[z,w] = [w,z]$.)
@@ -157,6 +157,46 @@ So really, knowing how to integrate polygonal paths is
 \pause
 
 Most often used paths are composed of segments and arcs of circles.
+\end{frame}
+
+\begin{frame}
+Integrating chains against $\sabs{dz}$ requires more care.
+In particular, we need the length to not depend on the orientation:
+$\int_{-\gamma} \sabs{dz} = \int_{\gamma} \sabs{dz}$.
+
+\pause
+\begin{definition}
+Let $\Gamma = a_1 \gamma_1 + \cdots + a_n \gamma_n$ be a chain.  Define
+\begin{equation*}
+\int_\Gamma f(z) \, \sabs{dz}
+\overset{\text{def}}{=}
+\sabs{a_1}
+\int_{\gamma_1} f(z) \, \sabs{dz}
++
+\cdots
++
+\sabs{a_n}
+\int_{\gamma_n} f(z) \, \sabs{dz} .
+\end{equation*}
+\end{definition}
+
+\pause
+\begin{proposition}[Triangle inequality for chains]%
+\index{triangle inequality!chains}%
+\label{prop:mlchainineq}%
+Suppose $\Gamma$ is a chain and $f$ is a continuous function on
+$\Gamma$.  Then
+\begin{equation*}
+\abs{\int_\Gamma f(z) \, dz} \leq \int_\Gamma \sabs{f(z)} \, \sabs{dz} .
+\end{equation*}
+In particular, if $\sabs{f(z)} \leq M$ on $\Gamma$ and $\ell = \int_{\Gamma}
+\sabs{dz}$, then
+$\abs{\int_\Gamma f(z) \, dz} \leq M \ell$.
+\end{proposition} 
+
+\pause
+Proof follows immediately by the same result for paths.
+
 \end{frame}
 
 \end{document}

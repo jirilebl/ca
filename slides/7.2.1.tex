@@ -134,7 +134,7 @@ $1+r^2-2r \cos\theta \geq 1+r^2-2r = {(1-r)}^2 > 0$
 \medskip
 \pause
 
-(ii) (integral is 1):
+(ii) (integral is 1): ($r=0$ is trivial so assume $r > 0$)
 \[
 \int_{-\pi}^{\pi}
 P_r(\theta) \, d\theta
@@ -177,12 +177,12 @@ ire^{i\theta}
 
 \pause
 By symmetry only need to prove for $\delta \leq \theta \leq \pi$.
+
 \pause
-\quad
-On $(0,\pi)$, $P_r$ is strictly decreasing, so only need to show
+On $(0,\pi)$, if $r > 0$, $P_r$ is strictly decreasing, so only need to show
 that $P_r(\delta) \to 0$.
+
 \pause
-\quad
 $r \mapsto
 \frac{1+re^{i\delta}}{1-re^{i\delta}}$
 is continuous at $r=1$ (as $\delta > 0$) and \pause

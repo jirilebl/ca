@@ -32,7 +32,7 @@ Let $a,b,c \in \C$ be noncollinear.
 \medskip
 \pause
 
-A \emph{triangle} $T$ is with vertices $a,b,c$
+A \emph{triangle} $T$ with vertices $a,b,c$
 is the convex hull of $\{ a,b,c \}$, that is,
 the smallest convex set containing the points.
 
@@ -86,7 +86,7 @@ and $T \subset U$ is a triangle.  Then
 
 \pause
 
-It is important is that $T \subset U$ means the whole solid triangle
+It is important that $T \subset U$ means the whole solid triangle
 is in $U$, not just the boundary.
 
 \pause
@@ -154,25 +154,23 @@ c =
 \medskip
 \pause
 
-So for some triangle $T_j$, the integral is at least $\frac{c}{4}$.
-
-\medskip
-\pause
-
-Label that subtriangle $T^1 = T_j$ and
+For some triangle $T_j$,
 $\displaystyle
 \quad
-\abs{\int_{\partial T^1} f(z) \, dz } \geq \frac{c}{4} .$
+\abs{\int_{\partial T_j} f(z) \, dz } \geq \frac{c}{4}$.
+\quad
+\pause
+Label that subtriangle $T^1 = T_j$.
 
 \medskip
 \pause
 
 Cut $T^1$ into subtriangles $T_1^1$, $T_2^1$, $T_3^1$, $T_4^1$.
-\pause
-Integral over some $\partial T_j^1$ is at least $\frac{c}{4^2}$, so label it $T^2$.
 
 \pause
-
+Modulus of the integral over some $\partial T_j^1$ is at least $\frac{c}{4^2}$, so label it $T^2$.
+\pause
+\quad
 Rinse and repeat.
 
 \pause
@@ -268,7 +266,8 @@ $\exists$ $z_k \in \partial T^k$ such that
 \int_{\partial T^k} \sabs{g(z)} \, \sabs{dz} .
 \]
 \pause
-$z_k \not= z_0$ as $g(z_0)=0$.
+$z_k \not= z_0$ as $g(z_0)=0$
+and $\sabs{g(z_k)} \geq \frac{c}{\ell 2^k} > 0$.
 
 \medskip
 \pause

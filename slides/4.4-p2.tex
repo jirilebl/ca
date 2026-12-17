@@ -116,7 +116,7 @@ We will expand the two integrals separately.
 \end{frame}
 
 \begin{frame}
-First, if $\zeta \in \partial \Delta_{s_2}$, then
+First, if $\zeta \in \partial \Delta_{s_2}(p)$, then
 $\babs{\frac{z-p}{\zeta-p}} = \frac{\sabs{z-p}}{s_2} < 1$.
 
 \medskip
@@ -178,7 +178,7 @@ limit with the integral as the convergence is uniform on the circle.
 
 \begin{frame}
 Similarly, 
-if $\zeta \in \partial \Delta_{s_1}$, then
+if $\zeta \in \partial \Delta_{s_1}(p)$, then
 $\babs{\frac{\zeta-p}{z-p}} = \frac{s_1}{\sabs{z-p}} < 1$, so
 
 \medskip
@@ -291,40 +291,57 @@ Next, convergence.
 
 \medskip
 \pause
-For any $\epsilon > 0$,
-the geometric series used for the first part converges uniformly
-absolutely when $\babs{\frac{z-p}{\zeta-p}} = \frac{\sabs{z-p}}{s_2} \leq
-1-\epsilon$.
 
-\medskip
-
-So the resulting series converges uniformly absolutely on compact
-subsets of $\Delta_{s_2}(p)$.
-
-
-\medskip
-\pause
-The geometric series used for the second part converges uniformly
-absolutely when $\babs{\frac{\zeta-p}{z-p}} = \frac{s_1}{\sabs{z-p}} \leq
-1-\epsilon$.
-
-\medskip
-
-So the resulting series converges uniformly absolutely on compact
-subsets of $\C \setminus \overline{\Delta_{s_1}(p)}$.
-
+$\displaystyle \sum_{n=0}^{\infty} c_n {(z-p)}^n$
+computation
+only used $\sabs{z-p} < s_2$
+\wthus
+it converges for $z \in \Delta_{s_2}(p)$.
 
 \medskip
 \pause
 
-Any compact subset of $\ann(p;r_1,r_2)$ is a compact
-inside both of these for some $s_1$, $s_2$.
+As a power series in $z-p$, it
+it converges uniformly absolutely on compact subsets of
+$\Delta_{s_2}(p)$.
 
 \medskip
 \pause
 
-So the full series converges uniformly absolutely on compact subsets of
-$\ann(p;r_1,r_2)$.
+$\displaystyle \sum_{n=-\infty}^{-1} c_n {(z-p)}^n$
+computation
+only used $\sabs{z-p} > s_1$
+\wthus
+it converges for $z \in \C \setminus \overline{\Delta_{s_1}(p)}$.
+
+\medskip
+\pause
+
+As a power series in $\frac{1}{z-p}$,
+it converges uniformly absolutely on compact subsets of
+$\C \setminus \overline{\Delta_{s_1}(p)}$.
+
+\medskip
+\pause
+
+\thus \quad
+$\displaystyle \sum_{n=-\infty}^{\infty} c_n {(z-p)}^n
+=
+\sum_{n=-\infty}^{-1} c_n {(z-p)}^n + 
+\sum_{n=0}^{\infty} c_n {(z-p)}^n$
+
+converges
+uniformly absolutely on compact
+subsets of $\ann(p;s_1,s_2)$.
+
+\medskip
+\pause
+
+$s_1$ and $s_2$ were arbitrary such that
+$r_1 < s_1 < s_2 < r_2$
+
+\thus \quad the series
+converges uniformly absolutely on compact subsets of $\ann(p;r_1,r_2)$.
 \end{frame}
 
 \begin{frame}
@@ -385,6 +402,12 @@ $
 $\int_{\partial \Delta_{s}(p)}
 {(\zeta-p)}^{n-m-1}
  \, d\zeta \not= 0$ only when $n=m$.)
+
+\medskip
+\pause
+
+(Swapping limits is justified as the series
+converges uniformly on the circle $\partial \Delta_s(p)$.)
 \qed
 \end{frame}
 

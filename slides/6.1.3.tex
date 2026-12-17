@@ -103,7 +103,7 @@ x \in X, n \in \N
 \pause
 $\exists$ $x_1,x_2,\ldots,x_k$ such that
 $
-X = B(x_1,\delta) \cup B(x_1,\delta) \cup \cdots \cup B(x_k,\delta)$.
+X = B(x_1,\delta) \cup B(x_2,\delta) \cup \cdots \cup B(x_k,\delta)$.
 
 \pause
 $\{ f_n \}$ pointwise bounded
@@ -229,22 +229,25 @@ $\C$ is a complete
 \end{frame}
 
 \begin{frame}
-%We will need Arzel\`a--Ascoli in open subsets of the plane, so we have the
-%following version.
+Before moving onto open sets, we prove the following useful lemma,
+sometimes called
+\emph{exhaustion by compact sets}.
 
-\begin{corollary}[Arzel\`a--Ascoli]
-Let $U \subset \C$ be open and let $\{ f_n \}$
-be pointwise bounded and equicontinuous sequence
-of functions $f_n \colon U \to \C$.  Then
-$\{ f_n \}$ contains a subsequence
-that converges uniformly on compact subsets.
-\end{corollary}
+\begin{lemma}
+Let $U \subset \C$ be open.  Then there exists a sequence $K_n$
+of compact subsets of $U$ such that $K_n \subset K^\circ_{n+1}$ (each set
+is contained in the interior of the next); $\bigcup_{n=1}^\infty K_n = U$; and
+for every compact $K \subset U$, there is an $n$ such that $K \subset K_n$.
+\end{lemma}
 
 \pause
 \textbf{Proof:}
-$d(z,\partial U) = {}$ distance to the boundary of $U$.
-\pause
-Define
+If $U=\C$, take $K_n = \overline{\Delta_n(0)}$.
+
+\medskip
+Otherwise, let
+$d(z,\partial U) = {}$ be distance to the boundary of $U$ and
+define
 \begin{equation*}
 K_n = \left\{
 z \in U : d(z,\partial U) \geq \nicefrac{1}{n} \text{ and } \sabs{z} \leq n
@@ -262,9 +265,32 @@ z \in U : d(z,\partial U) > \nicefrac{1}{\ell} \text{ and } \sabs{z} < \ell
 \right\}$ (exercise),
 \quad
 \pause
-$K_\ell \subset K^\circ_{\ell+1}$,
-\pause \quad and
+and so
+$K_\ell \subset K^\circ_{\ell+1}$.
+\qed
+
+\medskip
+\pause
+
+Note that also
 $U = \bigcup K^\circ_\ell$.
+\end{frame}
+
+\begin{frame}
+%We will need Arzel\`a--Ascoli in open subsets of the plane, so we have the
+%following version.
+
+\begin{corollary}[Arzel\`a--Ascoli]
+Let $U \subset \C$ be open and let $\{ f_n \}$
+be pointwise bounded and equicontinuous sequence
+of functions $f_n \colon U \to \C$.  Then
+$\{ f_n \}$ contains a subsequence
+that converges uniformly on compact subsets.
+\end{corollary}
+
+\pause
+\textbf{Proof:}
+Take $\{ K_n \}$ be the exhaustion of $U$ by compact sets.
 
 \medskip
 \pause
